@@ -15,18 +15,21 @@ on:
 
 permissions: {}
 
+# The repository settings must require both this status and CI. The default branch
+# must contain this workflow before an untrusted PR can trigger it.
+
 concurrency:
   group: ai-review-${{ github.repository }}
   cancel-in-progress: false
 
 jobs:
   review:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
       contents: read
       pull-requests: write
+      statuses: write
     steps:
       # This is the trusted default branch, never the untrusted PR checkout.
       - uses: actions/checkout@v4
@@ -45,6 +48,7 @@ jobs:
       - name: Review PR
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          STATUS_TOKEN: ${{ github.token }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://midas-stage.telkomdigital.id/karpathy' }}
           LLM_MODEL: ${{ vars.LLM_MODEL || 'dpe/alias/deepseek-flash' }}
