@@ -19,3 +19,5 @@ PR text is explicitly treated as untrusted data. Prompt injection resistance is 
 The repository-wide concurrency lock serializes automatic/manual reviews, with a final CI/head recheck immediately before submission and a commit-bound review. GitHub has no atomic compare-head-and-review API: a push can race that final check, so stale-approval dismissal is essential. Duplicate markers suppress normal repeat reviews; API failures can still require manual inspection/retry. There are no merge, deploy or protection changes.
 
 Local validation: `node --test .github/scripts/llm-review.test.mjs` and `node --check .github/scripts/llm-review.mjs`. These are schema unit tests, not live endpoint/App integration tests.
+
+Production deployments remain separate from reviews: a bot approval does not merge a PR or deploy it.
