@@ -55,10 +55,3 @@ vim.{$DOMAIN} {
 	encode zstd gzip
 	reverse_proxy vim-web:80
 }
-
-# Modal Dungeon (github.com/syahrularifuddin/vim-game), its own compose stack on
-# this VPS. Static site served by nginx. Reached over the shared `edge` Docker network.
-vim.{$DOMAIN} {
-	encode zstd gzip
-	reverse_proxy vim-web:80
-}
