@@ -108,6 +108,25 @@ export const PROJECTS: Project[] = [
     }
   },
   {
+    id: 'vim-game',
+    liveUrl: 'https://vim.halosyahrul.com',
+    tone: 'brand',
+    tag: 'vim.halosyahrul.com',
+    title: {
+      en: 'Learn Vim by playing.',
+      id: 'Belajar Vim sambil bermain.'
+    },
+    summary: {
+      en: 'A retro terminal dungeon crawler that builds Vim muscle memory with real keystrokes in a real Vim emulator. Every challenge has a par keystroke count, spaced repetition brings commands back until they stick, and CI replays every par solution across Chromium, Firefox, and WebKit.',
+      id: 'Dungeon crawler bergaya terminal retro yang membangun muscle memory Vim dengan keystroke asli di emulator Vim sungguhan. Setiap tantangan punya target jumlah keystroke (par), spaced repetition mengulang perintah sampai benar-benar melekat, dan CI menjalankan ulang setiap solusi par di Chromium, Firefox, dan WebKit.'
+    },
+    chips: ['TypeScript', 'CodeMirror 6', 'Vite', 'Playwright', 'Docker'],
+    link: {
+      label: { en: 'github.com/syahrularifuddin/vim-game ↗', id: 'github.com/syahrularifuddin/vim-game ↗' },
+      target: { type: 'external', href: 'https://github.com/syahrularifuddin/vim-game' }
+    }
+  },
+  {
     id: 'halosyahrul',
     liveUrl: 'https://halosyahrul.com',
     tone: 'brand',
