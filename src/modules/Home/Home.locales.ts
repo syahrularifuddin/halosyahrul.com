@@ -26,21 +26,9 @@ const withHomeLocales = createContentLocales({
     en: 'Read the blog',
     id: 'Baca blog'
   },
-  portraitAlt: {
-    en: 'Avatar with the initials SA',
-    id: 'Avatar dengan inisial SA'
-  },
   currentlyLabel: {
     en: 'Currently:',
     id: 'Sekarang:'
-  },
-  moodLabel: {
-    en: 'mood · click me',
-    id: 'mood · klik aku'
-  },
-  moodHint: {
-    en: 'Change mood',
-    id: 'Ganti mood'
   },
   statusPlace: {
     en: 'Indonesia, WIB',
