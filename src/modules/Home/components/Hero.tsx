@@ -77,6 +77,7 @@ function Hero({ lang, currently }: Props) {
                 </span>
                 <span className="mt-1.5 block font-display text-xl font-bold leading-tight tracking-[-0.02em]">{currently}</span>
               </span>
+              <span className="sr-only">Now</span>
               <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-brand transition-transform duration-200 group-hover:translate-x-1" />
             </NextLink>
           )}

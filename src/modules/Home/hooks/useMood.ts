@@ -19,10 +19,8 @@ export const MOODS: Mood[] = [
  * Lives for the page visit only.
  */
 function useMood() {
-  const [index, setIndex] = useStore<number>({ key: 'home-hero-mood', initial: 0 });
-  const mood = MOODS[index % MOODS.length];
-  const nextMood = () => setIndex((index + 1) % MOODS.length);
-  return { mood, nextMood };
+  const [index] = useStore<number>({ key: 'home-hero-mood', initial: 0 });
+  return { mood: MOODS[index % MOODS.length] };
 }
 
 export default useMood;
