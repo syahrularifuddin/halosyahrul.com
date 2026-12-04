@@ -1,14 +1,15 @@
 /* eslint-disable no-console */
 
 /**
- * Cloudflare Pages guard, run after `build:static`.
- * Free plan limits (docs updated 2026-09-05): 20,000 files per site, 25 MiB per file.
+ * Guards the static output: `npm run build` runs it on the prerendered `build/` dir.
+ * Thresholds are the Cloudflare Pages free plan (docs updated 2026-09-05: 20,000
+ * files per site, 25 MiB per file), kept so the output stays portable to it.
  * Fails earlier, at 18,000 files or a file over 20 MiB, to leave headroom.
  */
 import { readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 
-const OUT_DIR = path.resolve(process.argv[2] ?? 'out');
+const OUT_DIR = path.resolve(process.argv[2] ?? 'build');
 const MAX_FILES = 18_000;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
 

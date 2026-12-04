@@ -6,10 +6,12 @@
  * - Successful responses are copied into the cache as they pass by, so pages
  *   the reader has already visited still open when they go offline.
  * - An uncached navigation while offline gets /offline.html.
+ * - Cross-origin requests and SvelteKit's /_app/version.json (the deploy
+ *   check, which must never be answered from a cache) are left to the browser.
  *
  * Bump CACHE_VERSION to drop every old cache on the next activate.
  */
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_PREFIX = 'halosyahrul-';
 const CACHE_NAME = `${CACHE_PREFIX}pages-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
@@ -64,6 +66,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/_app/version.json') return;
 
   event.respondWith(networkFirst(request));
 });
