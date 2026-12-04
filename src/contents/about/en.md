@@ -15,9 +15,9 @@ keywords: "halosyahrul, about this website, personal site, blog"
 - [Docs](/docs) — the design system and content pipeline that power this site.
 
 ## How it's built
-- **Next.js** with the App Router and React Server Components.
-- **TypeScript**, **Tailwind CSS**, and **daisyUI** for the UI.
-- **MDX** content, so posts and pages can embed live React components.
+- **SvelteKit** and **Svelte 5**, with every page prerendered to static HTML.
+- **TypeScript** and plain **CSS**: design tokens as custom properties, scoped component styles, no UI framework.
+- **Markdown** content turned into HTML at build time, with code highlighting and math.
 - Bilingual content in **English** and **Indonesian**.
 - PWA-ready with offline support, a command palette, and full-text search.
 - Shipped as a **Docker** image behind **Caddy**.

@@ -100,10 +100,10 @@ export const PROJECTS: Project[] = [
       id: 'Portofolio & Blog Engineering'
     },
     summary: {
-      en: 'A bilingual portfolio and technical publishing platform built with Next.js and TypeScript. Owned end to end, from application development to containerized deployment on a self-managed VPS, with automated delivery through GitHub Actions.',
-      id: 'Platform portofolio dan publikasi teknis bilingual berbasis Next.js dan TypeScript. Dikembangkan dan dikelola secara menyeluruh, dari pengembangan aplikasi hingga deployment berbasis container di VPS yang dikelola sendiri, dengan otomatisasi melalui GitHub Actions.'
+      en: 'A bilingual portfolio and technical publishing platform built with SvelteKit and TypeScript, prerendered to static HTML with no third-party requests. Owned end to end, from application development to containerized deployment on a self-managed VPS, with automated delivery through GitHub Actions.',
+      id: 'Platform portofolio dan publikasi teknis bilingual berbasis SvelteKit dan TypeScript, di-prerender menjadi HTML statis tanpa request ke pihak ketiga. Dikembangkan dan dikelola secara menyeluruh, dari pengembangan aplikasi hingga deployment berbasis container di VPS yang dikelola sendiri, dengan otomatisasi melalui GitHub Actions.'
     },
-    chips: ['Next.js', 'Docker', 'GitHub Actions'],
+    chips: ['SvelteKit', 'TypeScript', 'Docker', 'GitHub Actions'],
     home: true
   }
 ];
