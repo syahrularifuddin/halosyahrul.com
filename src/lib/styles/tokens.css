@@ -19,6 +19,7 @@
   --border: #d0d3d6;              /* hairlines and card edges */
   --border-field: #8f959e;        /* form fields need 3:1 (WCAG 1.4.11) */
   --divider: rgba(31, 35, 41, 0.15);
+  --line-nav: #d9dbdd;            /* subnav top hairline */
   --primary: #1456f0;             /* button fill */
   --primary-text: #1456f0;        /* links, outline buttons */
   --primary-hover: #336df4;       /* measured: flat, not a gradient */
@@ -107,6 +108,7 @@
     --border: #353a42;
     --border-field: #6e747d;
     --divider: rgba(230, 232, 235, 0.15);
+    --line-nav: #2a2e34;
     --primary-text: #7aa2ff;
     --primary-accent: #7aa2ff;
     --primary-line: #7aa2ff;
@@ -137,6 +139,7 @@
   --border: #353a42;
   --border-field: #6e747d;
   --divider: rgba(230, 232, 235, 0.15);
+  --line-nav: #2a2e34;
   --primary-text: #7aa2ff;
   --primary-accent: #7aa2ff;
   --primary-line: #7aa2ff;

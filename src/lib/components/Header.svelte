@@ -39,7 +39,7 @@
   <div class="bar">
     <div class="container row">
       <a class="brand" href={localizePath('/', lang)}>
-        <img src="/android-chrome-192x192.png" alt="" width="28" height="28" />
+        <img src="/android-chrome-192x192.png" alt="" width="24" height="24" />
         <span>{SITE_NAME}</span>
       </a>
 
@@ -81,7 +81,7 @@
         {@const active = isActive(item.href, page.url.pathname)}
         <li>
           <a class="tab" class:active href={localizePath(item.href, lang)} aria-current={active ? 'page' : undefined}>
-            <Icon name={item.icon} size={16} />
+            <Icon name={item.icon} size={18} />
             {item.label}
           </a>
         </li>
@@ -124,7 +124,7 @@
   }
 
   .bar {
-    border-bottom: 1px solid var(--divider);
+    background: var(--surface);
   }
 
   .row {
@@ -147,9 +147,9 @@
   }
 
   .brand img {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
   }
 
   .actions {
@@ -207,15 +207,26 @@
   }
 
   .subnav {
+    position: relative;
     background: var(--surface);
     box-shadow: var(--shadow-bar);
   }
 
-  .tabs {
+  /* measured: 1px hairline drawn over the top edge, takes no space */
+  .subnav::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    border-top: 1px solid var(--line-nav);
+    pointer-events: none;
+  }
+
+  ul.tabs {
     display: flex;
-    gap: 32px;
+    gap: 16px;
     height: var(--subnav-h);
     margin-block: 0;
+    padding-inline: var(--gutter);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -228,7 +239,7 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     height: 100%;
     font-size: 14px;
     font-weight: 400;
@@ -311,8 +322,8 @@
     .actions.mobile {
       display: flex;
     }
-    .tabs {
-      gap: 24px;
+    ul.tabs {
+      gap: 20px;
     }
   }
 
