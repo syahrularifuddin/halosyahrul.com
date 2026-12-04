@@ -7,3 +7,4 @@ node_modules
 *.pem
 *.tsbuildinfo
 npm-debug.log*
+/.claude/worktrees
