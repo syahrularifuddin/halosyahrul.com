@@ -96,7 +96,7 @@ export async function getPost(lang: Lang, slug: string): Promise<Post | null> {
   const entry = (await loadPostMetas(lang)).find(({ meta }) => meta.slugOriginal === slug);
   if (!entry) return null;
   const { content } = matter(await fs.readFile(path.join(POSTS_DIR, lang, entry.file), 'utf8'));
-  return { meta: entry.meta, html: await renderMarkdown(content), toc: getTableOfContents(stripJsxComments(content)) };
+  return { meta: entry.meta, html: await renderMarkdown(content, lang), toc: getTableOfContents(stripJsxComments(content)) };
 }
 
 /** Raw markdown body (comments stripped) for feeds. */
@@ -128,5 +128,5 @@ export async function getPageContent(dir: 'home' | 'about' | 'now', lang: Lang):
   if (!file) throw new Error(`No content found in ${full}`);
   const { data, content } = matter(await fs.readFile(path.join(full, file), 'utf8'));
   const meta = { ...data, date: data.date ? isoDate(data.date) : undefined } as PageContent['meta'];
-  return { meta, html: await renderMarkdown(content) };
+  return { meta, html: await renderMarkdown(content, lang) };
 }

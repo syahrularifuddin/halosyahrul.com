@@ -21,6 +21,22 @@ describe('markdown', () => {
     expect(html).toContain('class="code-block"');
     expect(html).toContain('katex');
   });
+
+  it('wraps lone images in a captioned figure, leaves inline ones alone', async () => {
+    const html = await renderMarkdown('![A cat](/media/cat.png)\n\nText ![x](/x.png) here.');
+    expect(html).toContain('<figure class="content-image"><div class="frame"><img src="/media/cat.png" alt="A cat" loading="lazy" decoding="async"></div><figcaption>[Image] A cat</figcaption></figure>');
+    expect(html).toContain('<p>Text <img src="/x.png"');
+  });
+
+  it('localizes internal page links in id content only', async () => {
+    const md = '[a](/blog#top) [b](/en/now) [c](/media/x.png) [d](//cdn.x/y) [e](#h)';
+    const id = await renderMarkdown(md, 'id');
+    expect(id).toContain('href="/id/blog#top"');
+    expect(id).toContain('href="/en/now"');
+    expect(id).toContain('href="/media/x.png"');
+    expect(id).toContain('href="#h"');
+    expect(await renderMarkdown(md, 'en')).toContain('href="/blog#top"');
+  });
 });
 
 describe('content', () => {
