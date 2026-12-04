@@ -7,7 +7,7 @@
   import Icon from '#lib/components/Icon.svelte';
   import { langFromPath, pickLocale } from '#lib/i18n.ts';
   import { PALETTE_LOCALES, type PaletteItem, paletteItems } from '#lib/palette.ts';
-  import { ui } from '#lib/state.svelte.ts';
+  import { postSlugs, ui } from '#lib/state.svelte.ts';
   import { theme } from '#lib/theme.svelte.ts';
 
   const lang = $derived(langFromPath(page.url.pathname));
@@ -23,7 +23,7 @@
 
   const items = $derived(
     paletteItems(
-      { query, lang, pathname: page.url.pathname, postSlugs: ui.postSlugs, dark: theme.effective === 'dark', index },
+      { query, lang, pathname: page.url.pathname, postSlugs: postSlugs(), dark: theme.effective === 'dark', index },
       t
     )
   );

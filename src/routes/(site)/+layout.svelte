@@ -4,6 +4,7 @@
   import CommandPalette from '#lib/components/CommandPalette.svelte';
   import Footer from '#lib/components/Footer.svelte';
   import Header from '#lib/components/Header.svelte';
+  import TopLoader from '#lib/components/TopLoader.svelte';
   import { langFromPath } from '#lib/i18n.ts';
 
   let { children } = $props();
@@ -12,6 +13,7 @@
 </script>
 
 <div id="top" class="site">
+  <TopLoader />
   <a class="skip-link" href="#main">{skip}</a>
   <Header />
   <main id="main" tabindex="-1">

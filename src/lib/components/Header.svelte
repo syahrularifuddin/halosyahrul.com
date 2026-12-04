@@ -6,7 +6,7 @@
   import { type Lang, langFromPath, localizePath } from '#lib/i18n.ts';
   import { isActive, SECTIONS } from '#lib/nav.ts';
   import { AUTHOR_EMAIL, SITE_NAME } from '#lib/site.ts';
-  import { ui } from '#lib/state.svelte.ts';
+  import { postSlugs, ui } from '#lib/state.svelte.ts';
   import { theme } from '#lib/theme.svelte.ts';
 
   const lang = $derived<Lang>(langFromPath(page.url.pathname));
@@ -38,10 +38,17 @@
 <header class="header">
   <div class="bar">
     <div class="container row">
+      <div class="start">
+      {#if postSlugs()}
+        <button class="icon-btn back" type="button" aria-label="Back" onclick={() => history.back()}>
+          <Icon name="arrow-left" size={20} />
+        </button>
+      {/if}
       <a class="brand" href={localizePath('/', lang)}>
         <img src="/android-chrome-192x192.png" alt="" width="24" height="24" />
         <span>{SITE_NAME}</span>
       </a>
+      </div>
 
       <div class="actions desktop">
         <LanguageMenu {lang} />
@@ -133,6 +140,18 @@
     justify-content: space-between;
     height: var(--nav-h);
     gap: 24px;
+  }
+
+  .start {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .back {
+    margin-left: -10px;
   }
 
   .brand {

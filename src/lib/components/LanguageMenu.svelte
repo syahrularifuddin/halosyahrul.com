@@ -3,7 +3,7 @@
 
   import Icon from '#lib/components/Icon.svelte';
   import { LANGUAGE_FLAG, LANGUAGE_LABEL, type Lang, localizePath, LOCALES } from '#lib/i18n.ts';
-  import { ui } from '#lib/state.svelte.ts';
+  import { postSlugs } from '#lib/state.svelte.ts';
 
   interface Props {
     lang: Lang;
@@ -19,8 +19,9 @@
   /** On a post: the front-matter slug of each language (missing ones skipped); elsewhere the same path. */
   const options = $derived(
     LOCALES.flatMap((l) => {
-      if (ui.postSlugs) {
-        const slug = ui.postSlugs[l];
+      const slugs = postSlugs();
+      if (slugs) {
+        const slug = slugs[l];
         return slug ? [{ lang: l, href: localizePath(`/blog/${slug}`, l) }] : [];
       }
       return [{ lang: l, href: localizePath(page.url.pathname, l) }];

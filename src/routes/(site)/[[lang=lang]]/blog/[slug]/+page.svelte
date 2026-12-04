@@ -14,7 +14,6 @@
   import SmallTile from '#lib/components/SmallTile.svelte';
   import { type Lang, localizePath, pickLocale } from '#lib/i18n.ts';
   import { PRODUCTION_URL } from '#lib/site.ts';
-  import { ui } from '#lib/state.svelte.ts';
 
   let { data } = $props();
 
@@ -24,14 +23,6 @@
   const alternates = $derived(
     Object.fromEntries(Object.entries(data.slugs).map(([l, slug]) => [l, localizePath(`/blog/${slug}`, l as Lang)]))
   );
-
-  // the language menu and the palette switch to this post's slug in the other language
-  $effect(() => {
-    ui.postSlugs = data.slugs;
-    return () => {
-      ui.postSlugs = null;
-    };
-  });
 </script>
 
 <Seo
