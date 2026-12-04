@@ -61,5 +61,7 @@ vim.{$DOMAIN} {
 # shared `edge` network. Access logs stay off (no `log` directive).
 tools.{$DOMAIN} {
 	encode zstd gzip
+	# Drop the Server header (nginx's, or Caddy's own); deletions apply when the response is written.
+	header -Server
 	reverse_proxy tools-web:80
 }
