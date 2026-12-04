@@ -55,3 +55,13 @@ vim.{$DOMAIN} {
 	encode zstd gzip
 	reverse_proxy vim-web:80
 }
+
+# Tools (github.com/syahrularifuddin/tools), its own compose stack on this VPS.
+# Static site served by nginx, which sets its own security headers; reached over the
+# shared `edge` network. Access logs stay off (no `log` directive).
+tools.{$DOMAIN} {
+	encode zstd gzip
+	# Drop the Server header (nginx's, or Caddy's own); deletions apply when the response is written.
+	header -Server
+	reverse_proxy tools-web:80
+}
