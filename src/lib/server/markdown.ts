@@ -13,17 +13,22 @@ import type { Element, Root } from 'hast';
 import { visit } from 'unist-util-visit';
 
 import { DEFAULT_LANG, isLang, type Lang, localizePath } from '#lib/i18n.ts';
+import { isActive, SECTIONS } from '#lib/nav.ts';
 
 /** MDX-era `{/* … *\/}` comments: rendered as nothing, also kept out of feeds. */
 export function stripJsxComments(source: string): string {
   return source.replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
 }
 
-/** Site-internal page link without a locale prefix or file extension, e.g. `/blog#x`. */
-function localizeHref(href: string, lang: Lang): string {
+/**
+ * Root-relative links to site sections (`/blog#x`) get the language prefix.
+ * Paths with no per-language version (`/resume`, `/media/…`, files) stay as they are.
+ */
+export function localizeHref(href: string, lang: Lang): string {
   const [, path = '', rest = ''] = /^(\/[^?#]*)(.*)$/.exec(href) ?? [];
   const segments = path.split('/').filter(Boolean);
-  if (!path || href.startsWith('//') || isLang(segments[0]) || /\.[a-z0-9]+$/i.test(path)) return href;
+  if (!path || href.startsWith('//') || isLang(segments[0])) return href;
+  if (!SECTIONS.some((section) => isActive(section.href, path))) return href;
   return localizePath(path, lang) + rest;
 }
 
