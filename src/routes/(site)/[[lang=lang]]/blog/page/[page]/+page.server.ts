@@ -9,7 +9,10 @@ export async function entries() {
   const out: { lang?: Lang; page: string }[] = [];
   for (const lang of LOCALES) {
     const count = pageCount((await getPosts(lang)).length, BLOG_PAGINATION_LIMIT);
-    for (let n = 1; n <= count; n++) out.push({ lang, page: String(n) });
+    for (let n = 1; n <= count; n++) {
+      out.push({ lang, page: String(n) });
+      if (lang === 'en') out.push({ page: String(n) });
+    }
   }
   return out;
 }
