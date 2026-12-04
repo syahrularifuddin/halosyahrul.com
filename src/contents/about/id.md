@@ -19,7 +19,7 @@ keywords: "halosyahrul, tentang website ini, situs pribadi, blog"
 - **TypeScript** dan **CSS** biasa: design token sebagai custom property, style per komponen, tanpa UI framework.
 - Konten **Markdown** yang diubah menjadi HTML saat build, lengkap dengan code highlighting dan rumus matematika.
 - Konten dua bahasa, **Inggris** dan **Indonesia**.
-- Siap PWA dengan dukungan offline, command palette, dan pencarian teks penuh.
+- Siap PWA dengan dukungan offline, command palette, serta pencarian artikel berdasarkan judul dan deskripsi, plus filter tag.
 - Dijalankan sebagai image **Docker** di belakang **Caddy**.
 
 Source code-nya terbuka di [GitHub](https://github.com/syahrularifuddin/halosyahrul.com).
