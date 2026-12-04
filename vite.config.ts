@@ -8,7 +8,7 @@ export default defineConfig({
       compilerOptions: {
         runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true)
       },
-      adapter: adapter({ fallback: '404.html' }),
+      adapter: adapter(),
       prerender: {
         handleHttpError: 'fail',
         handleMissingId: 'fail'
