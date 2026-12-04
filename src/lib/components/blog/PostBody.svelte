@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ICONS, type IconName } from '#lib/icons.ts';
+  import type { IconName } from '#lib/icons.ts';
 
   import { panZoom } from './pan-zoom';
 
@@ -11,7 +11,7 @@
   let viewer = $state<{ src: string; alt: string } | null>(null);
 
   const icon = (name: IconName) =>
-    `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+    `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`;
 
   function addCopyButton(block: Element) {
     const button = document.createElement('button');

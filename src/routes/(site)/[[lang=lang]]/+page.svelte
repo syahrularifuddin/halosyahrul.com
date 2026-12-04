@@ -11,26 +11,23 @@
   import ResourceCard from '#lib/components/ResourceCard.svelte';
   import Seo from '#lib/components/Seo.svelte';
   import Showcase from '#lib/components/Showcase.svelte';
-  import { WORKED_WITH } from '#lib/data/companies.ts';
-  import { FAQ, HOME, PRIVACY_POINTS } from '#lib/data/locales.ts';
-  import { filterProjects, homeOrder, PROJECTS } from '#lib/data/projects.ts';
-  import { localizePath, pickLocale } from '#lib/i18n.ts';
+  import { filterProjects } from '#lib/data/projects.ts';
+  import { localizePath } from '#lib/i18n.ts';
   import { AUTHOR_EMAIL, AUTHOR_NAME } from '#lib/site.ts';
 
   let { data } = $props();
 
   const lang = $derived(data.lang);
-  const t = $derived(pickLocale(HOME, lang));
+  const t = $derived(data.t);
   const href = (path: string) => localizePath(path, lang);
 
-  const ordered = homeOrder(PROJECTS);
   let query = $state('');
-  const shown = $derived(filterProjects(ordered, query, lang));
+  const shown = $derived(filterProjects(data.projects, query, lang));
 </script>
 
 <Seo title={AUTHOR_NAME} description={data.meta.description} keywords={data.meta.keywords} date={data.meta.date} {lang} path="/" />
 
-<Hero eyebrow={t.greeting} stripLabel={WORKED_WITH.length ? t.workedWith : undefined}>
+<Hero eyebrow={t.greeting} stripLabel={data.companies.length ? t.workedWith : undefined}>
   {#snippet title()}{t.headlineStart}<span class="t-accent">{t.headlineAccent}</span>{/snippet}
   {#snippet body()}
     <p>{t.lead}</p>
@@ -54,9 +51,9 @@
     {#key lang}<HeroTerminal {lang} currently={data.currently} />{/key}
   {/snippet}
   {#snippet strip()}
-    {#if WORKED_WITH.length}
+    {#if data.companies.length}
       <ul class="logos" role="list">
-        {#each WORKED_WITH as company (company.id)}
+        {#each data.companies as company (company.id)}
           <li>
             <a href={company.url} target="_blank" rel="noopener noreferrer">
               <img src={company.logo} alt="" width="24" height="24" loading="lazy" decoding="async" />
@@ -119,12 +116,12 @@
     <h2 class="t-display" id="privacy-title">{t.privacyTitle}</h2>
     <p class="t-body">{t.privacyDesc}</p>
   </div>
-  <FeaturePanel title={t.privacyPanel} bullets={PRIVACY_POINTS[lang]}>
+  <FeaturePanel title={t.privacyPanel} bullets={data.privacy}>
     {#snippet media()}<PrivacyArt />{/snippet}
   </FeaturePanel>
 </section>
 
-<Faq title={t.faqTitle} items={FAQ[lang]} />
+<Faq title={t.faqTitle} items={data.faq} />
 
 <CtaBand title={t.ctaTitle} description={t.ctaDesc} href={`mailto:${AUTHOR_EMAIL}`} label={t.ctaLabel} />
 
