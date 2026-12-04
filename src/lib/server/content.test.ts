@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getAllPostParams, getPageContent, getPost, getPosts } from './content';
+import { fileSlugOf, getAllPostParams, getPageContent, getPost, getPosts, pickPostSources } from './content';
 import { renderMarkdown, stripJsxComments } from './markdown';
 
 describe('markdown', () => {
@@ -63,5 +63,12 @@ describe('content', () => {
   it('reads page content', async () => {
     const now = await getPageContent('now', 'en');
     expect(typeof now.meta.currently).toBe('string');
+  });
+});
+
+describe('pickPostSources', () => {
+  it('uses {slug}.generated.mdx only when no hand-written file exists', () => {
+    expect(pickPostSources(['a.md', 'a.generated.mdx', 'b.generated.mdx', 'c.mdx', 'notes.txt'])).toEqual(['a.md', 'b.generated.mdx', 'c.mdx']);
+    expect(fileSlugOf('b.generated.mdx')).toBe('b');
   });
 });

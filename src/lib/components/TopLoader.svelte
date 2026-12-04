@@ -7,16 +7,18 @@
    */
   let progress = $state(0);
   let visible = $state(false);
+  let hide: ReturnType<typeof setTimeout>;
 
   $effect(() => {
     if (!navigating.to) return;
+    clearTimeout(hide);
     visible = true;
     progress = 0.08;
     const timer = setInterval(() => (progress = Math.min(0.9, progress + Math.random() * 0.08)), 67);
     return () => {
       clearInterval(timer);
       progress = 1;
-      setTimeout(() => {
+      hide = setTimeout(() => {
         visible = false;
         progress = 0;
       }, 300);

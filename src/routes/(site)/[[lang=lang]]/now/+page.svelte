@@ -4,11 +4,10 @@
   import PageHead from '#lib/components/PageHead.svelte';
   import Prose from '#lib/components/pages/Prose.svelte';
   import RelatedTiles from '#lib/components/pages/RelatedTiles.svelte';
-  import ShareRow from '#lib/components/pages/ShareRow.svelte';
+  import Share from '#lib/components/blog/Share.svelte';
   import Seo from '#lib/components/Seo.svelte';
   import { NOW } from '#lib/data/locales.ts';
   import { pickLocale } from '#lib/i18n.ts';
-  import { PRODUCTION_URL } from '#lib/site.ts';
 
   let { data } = $props();
 
@@ -33,7 +32,7 @@
   <FeaturePanel wide>
     <div class="card"><Prose html={data.html} sectioned /></div>
   </FeaturePanel>
-  <ShareRow {lang} url={`${PRODUCTION_URL}/now`} {title} {description} />
+  <Share path="now" {title} {description} tags={data.meta.tags} {lang} />
   <RelatedTiles {lang} current="/now" />
 </div>
 

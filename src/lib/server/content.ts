@@ -45,11 +45,21 @@ async function readFeatured(): Promise<Partial<Record<Lang, string[]>>> {
 
 async function listPostFiles(lang: Lang): Promise<string[]> {
   const files = await fs.readdir(path.join(POSTS_DIR, lang)).catch(() => [] as string[]);
-  return files.filter((file) => /\.mdx?$/.test(file) && !file.includes('.generated.'));
+  return pickPostSources(files);
+}
+
+/** Markdown sources; `{slug}.generated.mdx` is a fallback, used only when there is no hand-written `{slug}.md|.mdx`. */
+export function pickPostSources(files: string[]): string[] {
+  const sources = files.filter((file) => /\.mdx?$/.test(file));
+  return sources.filter((file) => !file.endsWith('.generated.mdx') || !sources.some((other) => other !== file && fileSlugOf(other) === fileSlugOf(file)));
+}
+
+export function fileSlugOf(file: string): string {
+  return file.replace(/(\.generated)?\.mdx?$/, '');
 }
 
 function toMeta(data: Record<string, unknown>, body: string, file: string, lang: Lang, featured: string[]): PostMeta {
-  const fileSlug = file.replace(/\.mdx?$/, '');
+  const fileSlug = fileSlugOf(file);
   const slug = (data.slug ?? {}) as Partial<Record<Lang, string>>;
   return {
     title: String(data.title ?? ''),

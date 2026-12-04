@@ -72,7 +72,8 @@ code, kbd, pre, samp {
 }
 
 :focus-visible {
-  outline: none;
+  /* transparent outline: invisible normally, drawn in forced-colors mode where box-shadow is dropped */
+  outline: 2px solid transparent;
   box-shadow: var(--focus);
   border-radius: 4px;
 }

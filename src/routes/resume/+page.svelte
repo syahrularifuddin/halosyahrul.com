@@ -9,6 +9,7 @@
 <Seo title="Resume" description="Resume of Syahrul Arifuddin" date={data.date} lang="en" path="/resume" alternates={null} />
 
 <main class="resume">
+  <h1 class="sr-only">Resume</h1>
   <p>Resume coming soon. Meanwhile, see my <a href={`https://github.com/${AUTHOR_GITHUB}`}>GitHub</a>.</p>
 </main>
 

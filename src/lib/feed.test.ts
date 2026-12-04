@@ -10,7 +10,6 @@ const channel: FeedChannel = {
   copyright: 'c',
   generator: 'g',
   updated: new Date('2026-12-01T10:00:00Z'),
-  rssUrl: 'https://x.test/rss/feed.xml',
   jsonUrl: 'https://x.test/rss/feed.json',
   author: { name: 'N', email: 'n@x.test', link: 'https://github.com/n' }
 };

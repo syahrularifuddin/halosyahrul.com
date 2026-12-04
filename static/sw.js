@@ -40,12 +40,13 @@ function isCacheable(response) {
   return response && response.ok && response.type === 'basic' && !response.redirected;
 }
 
-async function networkFirst(request) {
+async function networkFirst(event) {
+  const { request } = event;
   try {
     const response = await fetch(request);
     if (isCacheable(response)) {
       const copy = response.clone();
-      caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+      event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)));
     }
     return response;
   } catch (error) {
@@ -68,5 +69,5 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname === '/_app/version.json') return;
 
-  event.respondWith(networkFirst(request));
+  event.respondWith(networkFirst(event));
 });

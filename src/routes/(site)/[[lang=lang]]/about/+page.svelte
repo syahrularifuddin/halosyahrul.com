@@ -5,9 +5,9 @@
   import PageHead from '#lib/components/PageHead.svelte';
   import Prose from '#lib/components/pages/Prose.svelte';
   import RelatedTiles from '#lib/components/pages/RelatedTiles.svelte';
-  import ShareRow from '#lib/components/pages/ShareRow.svelte';
+  import Share from '#lib/components/blog/Share.svelte';
   import Seo from '#lib/components/Seo.svelte';
-  import { AUTHOR_EMAIL, AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_NAME, PRODUCTION_URL } from '#lib/site.ts';
+  import { AUTHOR_EMAIL, AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_NAME } from '#lib/site.ts';
 
   let { data } = $props();
 
@@ -40,7 +40,7 @@
       <Prose html={data.html} />
     </div>
   </FeaturePanel>
-  <ShareRow {lang} url={`${PRODUCTION_URL}/about`} title={`About ${AUTHOR_NAME}`} {description} />
+  <Share path="about" title={`About ${AUTHOR_NAME}`} {description} tags={data.meta.tags} {lang} />
   <RelatedTiles {lang} current="/about" />
 </div>
 

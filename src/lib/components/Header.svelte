@@ -27,6 +27,14 @@
     document.body.style.overflow = menuOpen ? 'hidden' : '';
   });
 
+  // the sheet is mobile-only: close it when the window grows past the breakpoint
+  $effect(() => {
+    const desktop = matchMedia('(min-width: 904px)');
+    const close = () => desktop.matches && (menuOpen = false);
+    desktop.addEventListener('change', close);
+    return () => desktop.removeEventListener('change', close);
+  });
+
   function openSearch() {
     menuOpen = false;
     ui.paletteOpen = true;

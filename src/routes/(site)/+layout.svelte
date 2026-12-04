@@ -5,11 +5,17 @@
   import Footer from '#lib/components/Footer.svelte';
   import Header from '#lib/components/Header.svelte';
   import TopLoader from '#lib/components/TopLoader.svelte';
-  import { langFromPath } from '#lib/i18n.ts';
+  import { HTML_LANG, langFromPath } from '#lib/i18n.ts';
 
   let { children } = $props();
 
-  const skip = $derived(langFromPath(page.url.pathname) === 'id' ? 'Langsung ke konten' : 'Skip to content');
+  const lang = $derived(langFromPath(page.url.pathname));
+  const skip = $derived(lang === 'id' ? 'Langsung ke konten' : 'Skip to content');
+
+  // prerendered HTML has the right lang; keep it right across client-side navigation
+  $effect(() => {
+    document.documentElement.lang = HTML_LANG[lang];
+  });
 </script>
 
 <div id="top" class="site">

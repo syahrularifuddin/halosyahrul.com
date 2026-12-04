@@ -17,7 +17,6 @@ export interface FeedChannel {
   copyright: string;
   generator: string;
   updated: Date;
-  rssUrl: string;
   jsonUrl: string;
   author: FeedAuthor;
 }
@@ -54,7 +53,7 @@ export function rss2(channel: FeedChannel, items: FeedItem[]): string {
             <author>${e(`${author.email} (${author.name})`)}</author>
         </item>`).join('');
   return `<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
     <channel>
         <title>${e(channel.title)}</title>
         <link>${e(channel.link)}</link>
@@ -67,8 +66,7 @@ export function rss2(channel: FeedChannel, items: FeedItem[]): string {
             <url>${e(channel.image)}</url>
             <link>${e(channel.link)}</link>
         </image>
-        <copyright>${e(channel.copyright)}</copyright>
-        <atom:link href="${e(channel.rssUrl)}" rel="self" type="application/rss+xml"/>${entries}
+        <copyright>${e(channel.copyright)}</copyright>${entries}
     </channel>
 </rss>`;
 }

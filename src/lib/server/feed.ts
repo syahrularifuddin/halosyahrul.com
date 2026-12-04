@@ -15,7 +15,6 @@ export async function loadFeed(): Promise<{ channel: FeedChannel; items: FeedIte
     copyright: `All rights reserved ${updated.getUTCFullYear()}, ${AUTHOR_NAME}`,
     generator: AUTHOR_NAME,
     updated,
-    rssUrl: `${PRODUCTION_URL}/rss/feed.xml`,
     jsonUrl: `${PRODUCTION_URL}/rss/feed.json`,
     author: { name: AUTHOR_NAME, email: AUTHOR_EMAIL, link: `https://github.com/${AUTHOR_GITHUB}` }
   };

@@ -83,12 +83,6 @@ export const NOW = {
   lastUpdated: { en: 'Last updated', id: 'Terakhir diperbarui' }
 };
 
-export const SHARE = {
-  share: { en: 'Share', id: 'Bagikan' },
-  copied: { en: 'Copied!', id: 'Tersalin!' },
-  copy: { en: 'Copy Link', id: 'Salin Tautan' }
-};
-
 export const NOT_FOUND = {
   title: { en: 'Page Not Found', id: 'Halaman Tidak Ditemukan' },
   line: {

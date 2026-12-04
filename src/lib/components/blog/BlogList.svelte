@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { goto } from '$app/navigation';
+  import { afterNavigate, goto } from '$app/navigation';
 
   import { formatLongDate } from '#lib/blog/format.ts';
   import { BLOG_LIST } from '#lib/blog/locales.ts';
@@ -31,20 +30,26 @@
   /** set once the visitor filters or pages on the client; until then the URL's page wins */
   let clientPage = $state<number | null>(null);
   let mounted = false;
+  /** shallow URL syncs in flight: those navigations must not reset the filters */
+  let syncing = 0;
   let tagRow: HTMLElement | undefined = $state();
   let grid: HTMLElement | undefined = $state();
 
   const view = $derived(listView(posts, query, tag, clientPage ?? page, BLOG_PAGINATION_LIMIT));
   const filtered = $derived(!!query || !!tag);
 
-  // ?q= and ?tag= are read in the browser only: prerendered pages have no query string
-  onMount(() => {
-    const params = new URLSearchParams(location.search);
+  // ?q= and ?tag= are read in the browser only: prerendered pages have no query string.
+  // Runs on load and on every navigation that reuses this component (Blog tab, language, page N).
+  afterNavigate(({ to }) => {
+    if (syncing) return;
+    const params = to?.url.searchParams ?? new URLSearchParams(location.search);
     query = params.get('q') ?? '';
     tag = params.get('tag') ?? '';
-    if (query || tag) clientPage = 1;
+    clientPage = query || tag ? 1 : null;
     mounted = true;
   });
+
+  const scrollBehavior = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
   /** Only q and tag go in the URL; other params are dropped (as before). */
   function syncUrl() {
@@ -53,7 +58,8 @@
     if (query) params.set('q', query);
     if (tag) params.set('tag', tag);
     const search = params.toString();
-    goto(location.pathname + (search ? `?${search}` : ''), { replace: true, shallow: true, state: {} });
+    syncing++;
+    goto(location.pathname + (search ? `?${search}` : ''), { replace: true, shallow: true, state: {} }).finally(() => syncing--);
   }
 
   function setFilter(next: { query?: string; tag?: string }) {
@@ -65,7 +71,7 @@
 
   function goToPage(n: number) {
     clientPage = n;
-    grid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    grid?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   }
 
   /** unfiltered pages are real URLs (`/blog/page/N`); filtered results page in place */
@@ -95,7 +101,7 @@
     </div>
 
     <div class="tags">
-      <button class="arrow" type="button" aria-label="Scroll tags left" onclick={() => tagRow?.scrollBy({ left: -180, behavior: 'smooth' })}>
+      <button class="arrow" type="button" aria-label="Scroll tags left" onclick={() => tagRow?.scrollBy({ left: -180, behavior: scrollBehavior() })}>
         <Icon name="chevron-left" />
       </button>
       <div class="tag-row" bind:this={tagRow}>
@@ -108,7 +114,7 @@
           <button class="tag" type="button" aria-pressed={tag === item} onclick={() => setFilter({ tag: item })}>#{item}</button>
         {/each}
       </div>
-      <button class="arrow" type="button" aria-label="Scroll tags right" onclick={() => tagRow?.scrollBy({ left: 180, behavior: 'smooth' })}>
+      <button class="arrow" type="button" aria-label="Scroll tags right" onclick={() => tagRow?.scrollBy({ left: 180, behavior: scrollBehavior() })}>
         <Icon name="chevron-right" />
       </button>
     </div>
