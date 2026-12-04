@@ -94,7 +94,10 @@
           <div class="pair">
             {#each pair.themes as row (row.theme)}
               <div>
-                <div class="sample" style:color={row.fg} style:background={row.bg}>Aa 123</div>
+                <!-- drawn as SVG on purpose: failing pairs are shown as examples, not used as page text -->
+                <svg class="sample" role="img" aria-label="Aa 123, {row.ratio.toFixed(2)}:1" viewBox="0 0 120 40" style:background={row.bg}>
+                  <text x="12" y="27" fill={row.fg} font-size="18" font-weight="600">Aa 123</text>
+                </svg>
                 <div class="result">
                   <span class="mono">{row.ratio.toFixed(2)}:1</span>
                   <span class="grade" class:fail={row.grade === 'fail'} class:large={row.grade === 'AA large'}>{row.grade}</span>
@@ -214,9 +217,8 @@
   }
 
   .sample {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
+    width: 100%;
     height: 56px;
     border-radius: 8px;
     border: 1px solid var(--border);

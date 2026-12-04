@@ -43,6 +43,8 @@ export default defineConfig({
       }
     })
   ],
+  // never inline assets as data: URIs (KaTeX fonts would break font-src 'self')
+  build: { assetsInlineLimit: 0 },
   test: {
     expect: { requireAssertions: true },
     include: ['src/**/*.test.ts'],

@@ -139,6 +139,7 @@
   {/if}
 
   {#if view.items.length}
+    <h2 class="sr-only">{lang === 'id' ? 'Daftar tulisan' : 'Posts'}</h2>
     <ul class="grid-3" role="list">
       {#each view.items as post (post.slugOriginal)}
         {@const firstTag = post.tags.find((item) => item.toLowerCase() !== FEATURED_TAG)}
