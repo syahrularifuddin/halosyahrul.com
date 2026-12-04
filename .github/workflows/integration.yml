@@ -8,6 +8,6 @@ jobs:
     name: Lint
     uses: syahrularifuddin/workflows/.github/workflows/js.yml@main
     with:
-      run: npm run lint
+      run: npm run check && npm test && npm run build
     secrets:
       PACKAGE_TOKEN: ${{ secrets.NPMGITHUB_PACKAGE_TOKEN }}

@@ -30,7 +30,7 @@ jobs:
     uses: syahrularifuddin/workflows/.github/workflows/ai-review.yml@main
     with:
       ci_workflow: integration.yml
-      ci_summary: install and lint only, not tests/build
+      ci_summary: svelte-check, vitest and the static build
       pr_number: ${{ inputs.pr_number }}
       head_sha: ${{ inputs.head_sha }}
     secrets:

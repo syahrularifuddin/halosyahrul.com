@@ -1,0 +1,162 @@
+/*
+ * Design tokens. Values measured from the reference design system with
+ * getComputedStyle (see MIGRATION.md section 10 and the Phase 5 notes).
+ * Where a measured colour fails WCAG AA for text, a "-text" variant is used
+ * for text and the measured value is kept for fills and decoration.
+ */
+:root {
+  color-scheme: light dark;
+
+  --font-sans: 'DM Sans Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* colour */
+  --text: #1f2329;
+  --text-strong: #000;
+  --text-2: #646a73;
+  --text-3: #8f959e;              /* placeholders and decoration only: 3.0:1 */
+  --text-inverse: #fff;
+  --border: #d0d3d6;              /* hairlines and card edges */
+  --border-field: #8f959e;        /* form fields need 3:1 (WCAG 1.4.11) */
+  --divider: rgba(31, 35, 41, 0.15);
+  --line-nav: #d9dbdd;            /* subnav top hairline */
+  --primary: #1456f0;             /* button fill */
+  --primary-text: #1456f0;        /* links, outline buttons */
+  --primary-hover: #336df4;       /* measured: flat, not a gradient */
+  --primary-accent: #336df4;      /* active tab underline, highlighted word */
+  --primary-line: #3370ff;        /* nav hover underline */
+  --primary-tint: rgba(51, 109, 244, 0.1);
+  --menu-hover: #f0f4ff;
+  --surface: #fff;
+  --surface-2: #f5f6f7;
+  --surface-blue: #dbecff;
+  --surface-dark: #1f2329;
+  --surface-tile: rgba(255, 255, 255, 0.8);
+  --surface-media: rgba(255, 255, 255, 0.9);
+  --on-dark: #fff;
+  --on-dark-2: rgba(255, 255, 255, 0.8);
+  --on-dark-legal: #d2d3d4;
+  --accent: #ff811a;              /* decoration only: 2.5:1 on white */
+  --accent-text: #b35600;         /* eyebrow text: 4.9:1 */
+  --overlay: rgba(0, 47, 158, 0.2);
+  --code-bg: #f5f6f7;
+
+  --grad-panel: linear-gradient(273deg, rgba(225, 234, 253, 0.2) -7.81%, rgba(155, 179, 234, 0.07) 110.84%);
+  --grad-showcase: linear-gradient(100deg, #deeaff 18.41%, #f2e7f3 59.55%, #ffeeee 90.93%);
+  --grad-fade: linear-gradient(rgba(227, 241, 255, 0.6) 0, #fff 103.98%);
+  --grad-menu: linear-gradient(#fff 0%, rgba(255, 255, 255, 0.9) 100%);
+
+  /* radius */
+  --r-chip: 4px;
+  --r-tag: 4px;
+  --r-input: 6px;
+  --r-card: 12px;
+  --r-tile: 16px;
+  --r-panel: 20px;
+  --r-panel-lg: 24px;
+  --r-showcase: 36px;
+  --r-pill: 999px;
+
+  /* shadow */
+  --shadow-bar: 0 6px 18px 3px rgba(0, 0, 0, 0.03), 0 3px 6px -6px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 4px 8px rgba(31, 35, 41, 0.03), 0 3px 6px -6px rgba(31, 35, 41, 0.05), 0 6px 18px 6px rgba(31, 35, 41, 0.03);
+  --shadow-media: 0 4px 14px rgba(217, 91, 13, 0.12);
+  --shadow-menu: 0 4px 12px rgba(0, 0, 0, 0.02);
+
+  /* layout */
+  --container: 1136px;
+  --showcase-max: 1522px;
+  --gutter: 24px;
+  --grid-gap: 16px;
+  --nav-h: 64px;
+  --subnav-h: 60px;
+  --faq-w: 714px;
+  --hero-text-w: 480px;
+
+  /* motion */
+  --ease-in: 0.1s ease-in;
+  --ease-out: 0.3s ease-out;
+  --ease-line: 0.3s ease-in-out;
+
+  /* focus */
+  --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary-accent);
+}
+
+/* Breakpoints measured in the reference CSS: 600px, 904px, 1240px. */
+@media (max-width: 599.9px) {
+  :root {
+    --nav-h: 56px;
+    --gutter: 20px;
+  }
+}
+
+/* Dark theme: the reference has none; derived from it, every text pair AA. */
+:root[data-theme='halo-light'] {
+  color-scheme: light;
+}
+:root[data-theme='halo-dark'] {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='halo-light']) {
+    --text: #e6e8eb;
+    --text-strong: #fff;
+    --text-2: #a3a9b2;
+    --text-3: #80868f;
+    --text-inverse: #16181c;
+    --border: #353a42;
+    --border-field: #6e747d;
+    --divider: rgba(230, 232, 235, 0.15);
+    --line-nav: #2a2e34;
+    --primary-text: #7aa2ff;
+    --primary-accent: #7aa2ff;
+    --primary-line: #7aa2ff;
+    --primary-tint: rgba(122, 162, 255, 0.14);
+    --menu-hover: #222a3a;
+    --surface: #16181c;
+    --surface-2: #1e2125;
+    --surface-blue: #1e2633;
+    --surface-dark: #0e1013;
+    --surface-tile: rgba(30, 33, 37, 0.85);
+    --surface-media: rgba(30, 33, 37, 0.9);
+    --accent-text: #ff9a4a;
+    --overlay: rgba(0, 0, 0, 0.5);
+    --code-bg: #1e2125;
+    --grad-panel: linear-gradient(273deg, rgba(60, 80, 130, 0.25) -7.81%, rgba(40, 50, 80, 0.12) 110.84%);
+    --grad-showcase: linear-gradient(100deg, #1b2538 18.41%, #2a2030 59.55%, #2e2224 90.93%);
+    --grad-fade: linear-gradient(rgba(30, 45, 70, 0.6) 0, #16181c 103.98%);
+    --grad-menu: linear-gradient(#1e2125 0%, rgba(30, 33, 37, 0.95) 100%);
+    --shadow-media: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+}
+:root[data-theme='halo-dark'] {
+  --text: #e6e8eb;
+  --text-strong: #fff;
+  --text-2: #a3a9b2;
+  --text-3: #80868f;
+  --text-inverse: #16181c;
+  --border: #353a42;
+  --border-field: #6e747d;
+  --divider: rgba(230, 232, 235, 0.15);
+  --line-nav: #2a2e34;
+  --primary-text: #7aa2ff;
+  --primary-accent: #7aa2ff;
+  --primary-line: #7aa2ff;
+  --primary-tint: rgba(122, 162, 255, 0.14);
+  --menu-hover: #222a3a;
+  --surface: #16181c;
+  --surface-2: #1e2125;
+  --surface-blue: #1e2633;
+  --surface-dark: #0e1013;
+  --surface-tile: rgba(30, 33, 37, 0.85);
+  --surface-media: rgba(30, 33, 37, 0.9);
+  --accent-text: #ff9a4a;
+  --overlay: rgba(0, 0, 0, 0.5);
+  --code-bg: #1e2125;
+  --grad-panel: linear-gradient(273deg, rgba(60, 80, 130, 0.25) -7.81%, rgba(40, 50, 80, 0.12) 110.84%);
+  --grad-showcase: linear-gradient(100deg, #1b2538 18.41%, #2a2030 59.55%, #2e2224 90.93%);
+  --grad-fade: linear-gradient(rgba(30, 45, 70, 0.6) 0, #16181c 103.98%);
+  --grad-menu: linear-gradient(#1e2125 0%, rgba(30, 33, 37, 0.95) 100%);
+  --shadow-media: 0 4px 14px rgba(0, 0, 0, 0.35);
+}

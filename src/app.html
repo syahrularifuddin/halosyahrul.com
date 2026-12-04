@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="%lang%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="revisit-after" content="7 days" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16181c" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="application-name" content="Syahrul Arifuddin" />
+    <meta name="apple-mobile-web-app-title" content="Syahrul Arifuddin" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <script>
+      // Theme cookie applied before first paint (same cookie as before: app_theme_state, JSON-quoted).
+      (function () {
+        try {
+          var m = document.cookie.match(/(?:^|; )app_theme_state=([^;]*)/);
+          var v = m ? decodeURIComponent(m[1]).replace(/^"|"$/g, '') : '';
+          if (v === 'light' || v === 'dark') document.documentElement.setAttribute('data-theme', 'halo-' + v);
+        } catch (e) {}
+      })();
+    </script>
+    %sveltekit.head%
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>

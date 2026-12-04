@@ -1,7 +1,5 @@
 .git
 node_modules
-.next
-out
+.svelte-kit
+build
 .env*
-Dockerfile
-.dockerignore
