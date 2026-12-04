@@ -16,6 +16,21 @@ export interface Project {
 /** Everything the Portfolio page and the Home projects showcase show. */
 export const PROJECTS: Project[] = [
   {
+    id: 'tools',
+    tag: 'tools.halosyahrul.com',
+    liveUrl: 'https://tools.halosyahrul.com',
+    sourceUrl: 'https://github.com/syahrularifuddin/tools',
+    title: {
+      en: '543 tools, zero network calls.',
+      id: '543 tool, tanpa satu pun panggilan jaringan.'
+    },
+    summary: {
+      en: 'A static, offline-first toolbox of 543 small utilities in 20 categories: text, developer, data, images, PDF, security and more. Everything runs in the browser tab with no backend, analytics or third-party requests; each tool loads only its own code, state can be shared through the URL fragment, and every page is checked with axe in light and dark mode.',
+      id: 'Kumpulan 543 utilitas kecil dalam 20 kategori yang statis dan offline-first: teks, developer, data, gambar, PDF, keamanan, dan lainnya. Semuanya berjalan di tab browser tanpa backend, analytics, atau request ke pihak ketiga; setiap tool hanya memuat kodenya sendiri, state bisa dibagikan lewat fragment URL, dan setiap halaman dicek dengan axe di mode terang dan gelap.'
+    },
+    chips: ['Astro', 'Svelte', 'TypeScript', 'Playwright', 'Docker']
+  },
+  {
     id: 'expense-tracker',
     tag: 'expense-tracker',
     liveUrl: 'https://expense.halosyahrul.com',
