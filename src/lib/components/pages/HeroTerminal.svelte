@@ -21,11 +21,13 @@
   // The parent re-creates this component when the language changes.
   let lines = $state.raw<Line[]>(untrack(() => welcomeLines(lang)));
   // The prerendered page has the static mood; swap in the one for the visitor's clock.
-  onMount(() => {
-    lines = welcomeLines(lang, new Date());
-  });
-  // Silent until the first command, so the mood swap above is not announced on every visit.
+  // The live region turns on only after the swap, so the swap is not announced on every visit.
   let live = $state(false);
+  onMount(async () => {
+    lines = welcomeLines(lang, new Date());
+    await tick();
+    live = true;
+  });
   let value = $state('');
   let history: string[] = [];
   let historyIndex: number | null = null;
@@ -42,7 +44,6 @@
 
   async function onsubmit(event: SubmitEvent) {
     event.preventDefault();
-    live = true;
     const raw = value;
     if (raw.trim()) history.push(raw.trim());
     historyIndex = null;
