@@ -262,6 +262,12 @@
     display: none;
   }
 
+  /* the global svg max-width: 100% drops the icon from min-content, so without this
+     the tabs shrink on a narrow screen and each icon runs into the previous label */
+  .tabs li {
+    flex-shrink: 0;
+  }
+
   .tab {
     position: relative;
     display: inline-flex;
