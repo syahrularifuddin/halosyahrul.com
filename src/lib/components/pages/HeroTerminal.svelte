@@ -22,8 +22,10 @@
   let lines = $state.raw<Line[]>(untrack(() => welcomeLines(lang)));
   // The prerendered page has the static mood; swap in the one for the visitor's clock.
   onMount(() => {
-    if (lines.length === welcomeLines(lang).length) lines = welcomeLines(lang, new Date());
+    lines = welcomeLines(lang, new Date());
   });
+  // Silent until the first command, so the mood swap above is not announced on every visit.
+  let live = $state(false);
   let value = $state('');
   let history: string[] = [];
   let historyIndex: number | null = null;
@@ -40,6 +42,7 @@
 
   async function onsubmit(event: SubmitEvent) {
     event.preventDefault();
+    live = true;
     const raw = value;
     if (raw.trim()) history.push(raw.trim());
     historyIndex = null;
@@ -67,7 +70,7 @@
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (the input is the keyboard target; a click anywhere just focuses it) -->
 <div class="terminal" onclick={() => input.focus({ preventScroll: true })}>
-  <div class="scroll" bind:this={scrollBox} aria-live="polite">
+  <div class="scroll" bind:this={scrollBox} aria-live={live ? 'polite' : 'off'}>
     {#each lines as line, i (i)}
       {#if line.kind === 'cmd'}
         <div><span class="prompt" aria-hidden="true">$</span> {line.text}</div>
