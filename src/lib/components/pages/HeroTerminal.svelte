@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { tick, untrack } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
   import { goto } from '$app/navigation';
 
   import type { SearchIndexPost } from '#lib/blog/search-index.ts';
@@ -20,6 +20,14 @@
   // raw: lines are replaced, never mutated, so a pending line can be found by identity.
   // The parent re-creates this component when the language changes.
   let lines = $state.raw<Line[]>(untrack(() => welcomeLines(lang)));
+  // The prerendered page has the static mood; swap in the one for the visitor's clock.
+  // The live region turns on only after the swap, so the swap is not announced on every visit.
+  let live = $state(false);
+  onMount(async () => {
+    lines = welcomeLines(lang, new Date());
+    await tick();
+    live = true;
+  });
   let value = $state('');
   let history: string[] = [];
   let historyIndex: number | null = null;
@@ -63,12 +71,12 @@
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (the input is the keyboard target; a click anywhere just focuses it) -->
 <div class="terminal" onclick={() => input.focus({ preventScroll: true })}>
-  <div class="scroll" bind:this={scrollBox} aria-live="polite">
+  <div class="scroll" bind:this={scrollBox} aria-live={live ? 'polite' : 'off'}>
     {#each lines as line, i (i)}
       {#if line.kind === 'cmd'}
         <div><span class="prompt" aria-hidden="true">$</span> {line.text}</div>
       {:else if line.kind === 'mood'}
-        <div>{line.text}{' '}<span class="muted">{t.asUsual}</span></div>
+        <div>{line.text}{' '}<span class="muted">{line.note}</span></div>
       {:else}
         <div class="out" class:muted={line.kind === 'muted'}>{line.text}</div>
       {/if}

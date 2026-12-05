@@ -1,5 +1,5 @@
 import { WORKED_WITH } from '#lib/data/companies.ts';
-import { FAQ, HOME, PRIVACY_POINTS } from '#lib/data/locales.ts';
+import { HOME } from '#lib/data/locales.ts';
 import { homeOrder, PROJECTS } from '#lib/data/projects.ts';
 import { DEFAULT_LANG, isLang, pickLocale } from '#lib/i18n.ts';
 import { getPageContent, getPosts } from '#lib/server/content.ts';
@@ -16,8 +16,6 @@ export async function load({ params }) {
     currently: now.meta.currently,
     posts: posts.slice(0, POSTS_ON_HOME),
     t: pickLocale(HOME, lang),
-    faq: FAQ[lang],
-    privacy: PRIVACY_POINTS[lang],
     projects: homeOrder(PROJECTS),
     companies: WORKED_WITH
   };

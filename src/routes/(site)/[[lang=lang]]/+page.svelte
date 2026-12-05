@@ -1,12 +1,9 @@
 <script lang="ts">
   import { formatLongDate, shortMinutes } from '#lib/blog/format.ts';
   import CtaBand from '#lib/components/CtaBand.svelte';
-  import Faq from '#lib/components/Faq.svelte';
-  import FeaturePanel from '#lib/components/FeaturePanel.svelte';
   import Hero from '#lib/components/Hero.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import HeroTerminal from '#lib/components/pages/HeroTerminal.svelte';
-  import PrivacyArt from '#lib/components/pages/PrivacyArt.svelte';
   import ProjectTile from '#lib/components/pages/ProjectTile.svelte';
   import ResourceCard from '#lib/components/ResourceCard.svelte';
   import Seo from '#lib/components/Seo.svelte';
@@ -110,18 +107,6 @@
     <p class="more"><a href={href('/blog')}>{t.allPosts}<Icon name="arrow-right" size={16} /></a></p>
   </section>
 {/if}
-
-<section class="section container" aria-labelledby="privacy-title">
-  <div class="section-head">
-    <h2 class="t-display" id="privacy-title">{t.privacyTitle}</h2>
-    <p class="t-body">{t.privacyDesc}</p>
-  </div>
-  <FeaturePanel title={t.privacyPanel} bullets={data.privacy}>
-    {#snippet media()}<PrivacyArt />{/snippet}
-  </FeaturePanel>
-</section>
-
-<Faq title={t.faqTitle} items={data.faq} />
 
 <CtaBand title={t.ctaTitle} description={t.ctaDesc} href={`mailto:${AUTHOR_EMAIL}`} label={t.ctaLabel} />
 

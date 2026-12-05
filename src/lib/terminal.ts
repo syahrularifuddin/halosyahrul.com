@@ -1,12 +1,14 @@
 import type { SearchIndex, SearchIndexPost } from '#lib/blog/search-index.ts';
 import { type Lang, localizePath, pickLocale } from '#lib/i18n.ts';
+import { AUTHOR_EMAIL, SOCIAL_LINKS } from '#lib/site.ts';
 
 /** The home hero terminal: command parsing and output, no DOM. */
 
 export interface Line {
-  /** `cmd` gets a `$` prompt, `muted` is dimmed, `mood` gets the dimmed `# as usual` suffix */
+  /** `cmd` gets a `$` prompt, `muted` is dimmed, `mood` gets `note` as a dimmed suffix */
   kind: 'cmd' | 'out' | 'muted' | 'mood';
   text: string;
+  note?: string;
 }
 
 export interface TerminalContext {
@@ -40,28 +42,70 @@ const POSTS_LISTED = 5;
 const LOCALES = {
   inputLabel: { en: 'Terminal: type a command, try help', id: 'Terminal: ketik command, coba help' },
   placeholder: { en: 'try help', id: 'coba help' },
-  asUsual: { en: '# as usual', id: '# as usual' },
   help: {
-    en: 'commands: whoami, cat now.txt, cat mood.txt, ls posts, open <slug|number>, clear',
-    id: 'commands: whoami, cat now.txt, cat mood.txt, ls posts, open <slug|nomor>, clear'
+    en: 'commands: whoami, ls, cat <file>, ls posts, open <slug|number>, date, echo, clear',
+    id: 'commands: whoami, ls, cat <file>, ls posts, open <slug|nomor>, date, echo, clear'
   },
+  dateSuffix: { en: 'WIB, probably coding', id: 'WIB, mungkin lagi ngoding' },
+  exit: { en: "there is no exit. You're home.", id: 'tidak ada jalan keluar. Kamu sudah di rumah.' },
+  cd: { en: 'cd: this site has one folder. Try ls', id: 'cd: situs ini cuma punya satu folder. Coba ls' },
   nowEmpty: { en: 'now.txt is empty. Probably asleep.', id: 'now.txt kosong. Mungkin lagi tidur.' },
   loading: { en: 'fetching posts…', id: 'mengambil tulisan…' },
   loadFailed: { en: 'ls: cannot read posts (network). Try again?', id: 'ls: gagal membaca tulisan (network). Coba lagi?' },
   lsHint: { en: '→ open 1 to read the first one', id: '→ open 1 untuk membaca yang pertama' },
-  lsUsage: { en: 'ls: only posts lives here. Try ls posts', id: 'ls: di sini cuma ada posts. Coba ls posts' },
+  lsMissing: { en: 'ls: {arg}: No such file or directory', id: 'ls: {arg}: No such file or directory' },
   openUsage: { en: 'usage: open <slug|number>, see ls posts', id: 'cara pakai: open <slug|nomor>, lihat ls posts' },
   openNotFound: { en: 'open: no such post:', id: 'open: tulisan tidak ditemukan:' },
   opening: { en: 'opening', id: 'membuka' },
-  catUsage: { en: 'cat: try now.txt or mood.txt', id: 'cat: coba now.txt atau mood.txt' },
+  catUsage: { en: 'cat: which file? Try ls', id: 'cat: file yang mana? Coba ls' },
+  catDir: { en: 'cat: posts: Is a directory. Try ls posts', id: 'cat: posts: Is a directory. Coba ls posts' },
   catMissing: { en: 'No such file or directory', id: 'No such file or directory' },
   sudo: {
     en: 'syahrul is not in the sudoers file. This incident will be reported.',
     id: 'syahrul is not in the sudoers file. Insiden ini akan dilaporkan.'
   },
   notFound: { en: 'command not found: {cmd}, try help', id: 'command not found: {cmd}, coba help' },
-  // The mood used to cycle on a portrait click (removed); it is a constant now.
-  mood: { en: 'tinkering ☕', id: 'ngulik ☕' }
+  // Shown before the page hydrates (and without JS), then swapped for the clock-based mood.
+  mood: { en: 'tinkering ☕', id: 'ngulik ☕' },
+  asUsual: { en: '# as usual', id: '# as usual' }
+};
+
+/** Moods by hour in Jakarta: each applies from its `from` hour until the next one. */
+const MOODS: { from: number; en: string; id: string }[] = [
+  { from: 0, en: 'debugging something that worked yesterday 🪲', id: 'debug sesuatu yang kemarin masih jalan 🪲' },
+  { from: 5, en: 'waiting for the coffee to kick in ☕', id: 'nunggu kopinya bekerja ☕' },
+  { from: 9, en: 'deep in a refactor, send snacks 🔧', id: 'lagi tenggelam di refactor, kirim camilan 🔧' },
+  { from: 12, en: 'lunch first, then one more commit 🍜', id: 'makan siang dulu, habis itu satu commit lagi 🍜' },
+  { from: 14, en: 'shipping small things 🚀', id: 'ngirim hal-hal kecil ke production 🚀' },
+  { from: 18, en: 'writing down what broke today ✍️', id: 'nyatat apa yang rusak hari ini ✍️' },
+  { from: 21, en: 'one more side project, then bed 🌙', id: 'satu side project lagi, habis itu tidur 🌙' }
+];
+
+const JAKARTA_TIME = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+
+/** The mood for a moment, with the Jakarta time as its note. No `now` gives the static pre-hydration line. */
+export function moodLine(lang: Lang, now?: Date): Line {
+  const t = terminalText(lang);
+  if (!now) return { kind: 'mood', text: t.mood, note: t.asUsual };
+  const time = JAKARTA_TIME.format(now);
+  const hour = Number(time.slice(0, 2));
+  const mood = MOODS.findLast((m) => hour >= m.from)!;
+  return { kind: 'mood', text: mood[lang], note: `# ${time} WIB` };
+}
+
+const PRIVACY: Record<Lang, string[]> = {
+  en: [
+    'no analytics, no trackers, no ads',
+    'no cookies, except one for your theme if you pick one',
+    'no third-party requests: everything comes from this domain',
+    'works offline: a service worker keeps pages you opened'
+  ],
+  id: [
+    'tanpa analytics, tanpa pelacak, tanpa iklan',
+    'tanpa cookie, kecuali satu untuk tema kalau kamu memilihnya',
+    'tanpa request pihak ketiga: semuanya dari domain ini',
+    'bisa offline: service worker menyimpan halaman yang sudah dibuka'
+  ]
 };
 
 export function terminalText(lang: Lang) {
@@ -70,12 +114,18 @@ export function terminalText(lang: Lang) {
 
 const out = (text: string): Line => ({ kind: 'out', text });
 
-export function welcomeLines(lang: Lang): Line[] {
+const FILES = 'posts/  now.txt  mood.txt  privacy.txt  contact.txt';
+
+const CONTACT: Line[] = [out(`email     ${AUTHOR_EMAIL}`), ...SOCIAL_LINKS.map((link) => out(`${link.name.toLowerCase().padEnd(10)}${link.href}`))];
+
+export function welcomeLines(lang: Lang, now?: Date): Line[] {
   return [
     { kind: 'cmd', text: 'whoami' },
     out('syahrul'),
     { kind: 'cmd', text: 'cat mood.txt' },
-    { kind: 'mood', text: terminalText(lang).mood }
+    moodLine(lang, now),
+    { kind: 'cmd', text: 'ls' },
+    out(FILES)
   ];
 }
 
@@ -124,11 +174,26 @@ export function runCommand(raw: string, ctx: TerminalContext): CommandResult {
       return reply(out('syahrul'));
     case 'cat':
       if (arg === 'now.txt') return reply(out(ctx.currently || t.nowEmpty));
-      if (arg === 'mood.txt') return reply({ kind: 'mood', text: t.mood });
+      if (arg === 'mood.txt') return reply(moodLine(ctx.lang, new Date()));
+      if (arg === 'privacy.txt') return reply(...PRIVACY[ctx.lang].map(out));
+      if (arg === 'contact.txt') return reply(...CONTACT);
+      if (arg === 'posts' || arg === 'posts/') return reply(out(t.catDir));
       return reply(out(arg ? `cat: ${arg}: ${t.catMissing}` : t.catUsage));
     case 'ls':
+      if (!arg || arg === '.' || arg === '-la' || arg === '-l') return reply(out(FILES));
       if (arg === 'posts' || arg === 'posts/') return { lines: [echo], pending: { kind: 'muted', text: t.loading }, next: listPosts(ctx) };
-      return reply(out(t.lsUsage));
+      return reply(out(t.lsMissing.replace('{arg}', arg)));
+    case 'date': {
+      const locale = ctx.lang === 'id' ? 'id-ID' : 'en-GB';
+      const now = new Intl.DateTimeFormat(locale, { timeZone: 'Asia/Jakarta', dateStyle: 'full', timeStyle: 'short' }).format(new Date());
+      return reply(out(`${now} ${t.dateSuffix}`));
+    }
+    case 'echo':
+      return reply(out(arg));
+    case 'cd':
+      return reply(out(t.cd));
+    case 'exit':
+      return reply(out(t.exit));
     case 'open':
       if (!arg) return reply(out(t.openUsage));
       return { lines: [echo], next: openPost(arg, ctx) };
