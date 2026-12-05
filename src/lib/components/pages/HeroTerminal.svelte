@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { tick, untrack } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
   import { goto } from '$app/navigation';
 
   import type { SearchIndexPost } from '#lib/blog/search-index.ts';
@@ -20,6 +20,10 @@
   // raw: lines are replaced, never mutated, so a pending line can be found by identity.
   // The parent re-creates this component when the language changes.
   let lines = $state.raw<Line[]>(untrack(() => welcomeLines(lang)));
+  // The prerendered page has the static mood; swap in the one for the visitor's clock.
+  onMount(() => {
+    if (lines.length === welcomeLines(lang).length) lines = welcomeLines(lang, new Date());
+  });
   let value = $state('');
   let history: string[] = [];
   let historyIndex: number | null = null;
@@ -68,7 +72,7 @@
       {#if line.kind === 'cmd'}
         <div><span class="prompt" aria-hidden="true">$</span> {line.text}</div>
       {:else if line.kind === 'mood'}
-        <div>{line.text}{' '}<span class="muted">{t.asUsual}</span></div>
+        <div>{line.text}{' '}<span class="muted">{line.note}</span></div>
       {:else}
         <div class="out" class:muted={line.kind === 'muted'}>{line.text}</div>
       {/if}
