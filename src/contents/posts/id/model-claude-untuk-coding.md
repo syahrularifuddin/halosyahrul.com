@@ -75,7 +75,7 @@ Bahkan di max, Haiku hanya \$0,41 per tugas, kira-kira 9x lebih murah dari Fable
 
 Butuh sekitar 2 menit.
 
-1. Tambahkan key ini ke `~/.claude/settings.json`, di dalam `{ }` terluar. Biarkan key yang sudah ada di file.
+1. Tambahkan key `model` dan `modelSettings` ke `~/.claude/settings.json`, di samping key yang sudah ada di file. Jangan tempel `{ }` terluar untuk kedua kalinya. File yang hanya berisi dua key ini terlihat seperti ini:
 
    ```json:~/.claude/settings.json
    {

@@ -75,7 +75,7 @@ Even at max, Haiku costs \$0.41 per task, about 9x less than Fable medium. It al
 
 It takes about 2 minutes.
 
-1. Add these keys to `~/.claude/settings.json`, inside the outer `{ }`. Keep the keys that are already in the file.
+1. Add the `model` and `modelSettings` keys to `~/.claude/settings.json`, next to the keys already in the file. Do not paste the outer `{ }` a second time. A file with only these two keys looks like this:
 
    ```json:~/.claude/settings.json
    {
