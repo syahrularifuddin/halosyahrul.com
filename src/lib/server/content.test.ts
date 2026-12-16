@@ -41,16 +41,17 @@ describe('markdown', () => {
 
 describe('content', () => {
   it('reads posts with slugs per language', async () => {
-    const en = await getPosts('en');
-    expect(en[0]!.slugOriginal).toBe('hello-world');
-    expect(en[0]!.date).toBe('2026-11-23');
-    expect(en[0]!.readTime.text).toMatch(/min read$/);
-    const id = await getPosts('id');
-    expect(id[0]!.slugOriginal).toBe('halo-dunia');
-    expect(await getAllPostParams()).toEqual([
-      { lang: 'en', slug: 'hello-world' },
-      { lang: 'id', slug: 'halo-dunia' }
-    ]);
+    // look posts up by slug: new posts land in the same folders
+    const hello = (await getPosts('en')).find((m) => m.slugOriginal === 'hello-world');
+    expect(hello?.date).toBe('2026-11-23');
+    expect(hello?.readTime.text).toMatch(/min read$/);
+    expect((await getPosts('id')).some((m) => m.slugOriginal === 'halo-dunia')).toBe(true);
+    expect(await getAllPostParams()).toEqual(
+      expect.arrayContaining([
+        { lang: 'en', slug: 'hello-world' },
+        { lang: 'id', slug: 'halo-dunia' }
+      ])
+    );
   });
 
   it('renders a post without the MDX comment', async () => {
