@@ -46,12 +46,16 @@ describe('content', () => {
     expect(hello?.date).toBe('2026-11-23');
     expect(hello?.readTime.text).toMatch(/min read$/);
     expect((await getPosts('id')).some((m) => m.slugOriginal === 'halo-dunia')).toBe(true);
-    expect(await getAllPostParams()).toEqual(
+    const params = await getAllPostParams();
+    expect(params).toEqual(
       expect.arrayContaining([
         { lang: 'en', slug: 'hello-world' },
         { lang: 'id', slug: 'halo-dunia' }
       ])
     );
+    expect(params).not.toContainEqual({ lang: 'id', slug: 'hello-world' });
+    expect(new Set(params.map((p) => `${p.lang}/${p.slug}`)).size).toBe(params.length);
+    expect(params).toHaveLength((await getPosts('en')).length + (await getPosts('id')).length);
   });
 
   it('renders a post without the MDX comment', async () => {

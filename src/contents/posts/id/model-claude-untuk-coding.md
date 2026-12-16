@@ -29,7 +29,7 @@ Kami membandingkan model Claude dengan tes independen dari [Artificial Analysis]
 
 ## Lima hal yang mengejutkan kami
 
-Tiga yang pertama membandingkan Fable 5.2 medium dengan Opus 5.5 xhigh di Terminal-Bench:
+Tiga yang pertama memakai Terminal-Bench, tes coding, dan membandingkan Fable 5.2 medium dengan Opus 5.5 xhigh. Dua yang terakhir memakai skor dari Intelligence Index, tes umum, jadi angkanya bukan tingkat lulus.
 
 | | Fable 5.2 medium | Opus 5.5 xhigh |
 |---|---|---|
@@ -51,11 +51,11 @@ Dua kali coba Fable butuh 13,2 menit, dan sekali coba Opus butuh 15,4 menit. Sat
 
 ### 4. "Max" bukan berarti terbaik
 
-Skor Fable high 62, dan skor Opus max 59. Fable high juga lebih murah (\$9,08 vs \$10,04) dan selesai 9 menit lebih cepat.
+Di Intelligence Index, skor Fable high 62, dan skor Opus max 59. Fable high juga lebih murah (\$9,08 vs \$10,04) dan selesai 9 menit lebih cepat.
 
 ### 5. Beberapa pilihan adalah jebakan
 
-Skor Fable xhigh 62, sama dengan Fable high, tapi biayanya 63% lebih mahal. Sonnet xhigh dapat skor 50 dalam 14,7 menit, dan Fable medium dapat skor 56 dalam 6,6 menit.
+Di Intelligence Index, skor Fable xhigh 62, sama dengan Fable high, tapi biayanya 63% lebih mahal. Sonnet xhigh dapat skor 50 dalam 14,7 menit, dan Fable medium dapat skor 56 dalam 6,6 menit.
 
 ## Kapan perlu bayar lebih
 
@@ -65,11 +65,11 @@ Opus xhigh gagal di sedikit lebih sedikit tugas. Opus xhigh gagal di 40% tugas T
 
 ### Fable max, saat kesalahan sangat mahal
 
-Fable max mendapat skor tertinggi (65). Tapi biayanya \$26,54 dan 41 menit per tugas, hampir 3x Fable high, hanya untuk 3 poin lebih. Pakai hanya saat kesalahan sangat mahal.
+Fable max mendapat skor Intelligence Index tertinggi (65). Tapi biayanya \$26,54 dan 41 menit per tugas, hampir 3x Fable high, hanya untuk 3 poin lebih. Pakai hanya saat kesalahan sangat mahal.
 
 ### Haiku, sebagai helper murah
 
-Bahkan di max, Haiku hanya \$0,41 per tugas, kira-kira 9x lebih murah dari Fable medium. Haiku juga menulis 2x lebih cepat. Skornya hanya 37, jadi beri dia pekerjaan mencari dan membaca, bukan keputusan.
+Bahkan di max, Haiku hanya \$0,41 per tugas, kira-kira 9x lebih murah dari Fable medium. Haiku juga menulis 2x lebih cepat. Skor Intelligence Index-nya hanya 37, jadi beri dia pekerjaan mencari dan membaca, bukan keputusan.
 
 ## Setup di Claude Code
 
@@ -110,6 +110,8 @@ Find facts and report them with file:line. Do not edit files and do not judge wh
 ```
 
 Setelah itu Claude bisa memberi pekerjaan pencarian ke scout, yang jalan di Haiku. Session utama kamu tetap di Fable. Untuk memaksanya, tulis "use scout to find ...".
+
+Satu catatan: Bash membuat scout bisa menjalankan perintah apa pun, jadi "do not edit files" hanya permintaan, bukan kunci. Kalau kamu mau scout benar-benar read-only, hapus Bash dari `tools`.
 
 ### Coba selama satu minggu
 

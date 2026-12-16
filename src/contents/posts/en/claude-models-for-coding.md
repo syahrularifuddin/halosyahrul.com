@@ -29,7 +29,7 @@ We compared Claude models with independent tests from [Artificial Analysis](http
 
 ## Five things that surprised us
 
-The first three compare Fable 5.2 on medium with Opus 5.5 on xhigh, on Terminal-Bench:
+The first three use Terminal-Bench, the coding test, and compare Fable 5.2 on medium with Opus 5.5 on xhigh. The last two use scores from the Intelligence Index, the general test, so their numbers are not pass rates.
 
 | | Fable 5.2 medium | Opus 5.5 xhigh |
 |---|---|---|
@@ -51,11 +51,11 @@ Two Fable tries take 13.2 min, and one Opus try takes 15.4 min. One passed task 
 
 ### 4. "Max" does not mean best
 
-Fable high scores 62, and Opus max scores 59. Fable high also costs less (\$9.08 vs \$10.04) and finishes 9 min sooner.
+On the Intelligence Index, Fable high scores 62, and Opus max scores 59. Fable high also costs less (\$9.08 vs \$10.04) and finishes 9 min sooner.
 
 ### 5. Some choices are traps
 
-Fable xhigh scores 62, the same as Fable high, but it costs 63% more. Sonnet xhigh scores 50 in 14.7 min, and Fable medium scores 56 in 6.6 min.
+On the Intelligence Index, Fable xhigh scores 62, the same as Fable high, but it costs 63% more. Sonnet xhigh scores 50 in 14.7 min, and Fable medium scores 56 in 6.6 min.
 
 ## When to pay more
 
@@ -65,11 +65,11 @@ Opus xhigh fails slightly fewer tasks. It fails 40% of Terminal-Bench tasks, and
 
 ### Fable max, when a mistake is very expensive
 
-Fable max gets the highest score (65). But it costs \$26.54 and 41 min per task, almost 3x Fable high, for 3 more points. Use it only when a mistake is very expensive.
+Fable max gets the highest Intelligence Index score (65). But it costs \$26.54 and 41 min per task, almost 3x Fable high, for 3 more points. Use it only when a mistake is very expensive.
 
 ### Haiku, as the cheap helper
 
-Even at max, Haiku costs \$0.41 per task, about 9x less than Fable medium. It also writes 2x faster. Its score is only 37, so give it search and read work, not decisions.
+Even at max, Haiku costs \$0.41 per task, about 9x less than Fable medium. It also writes 2x faster. Its Intelligence Index score is only 37, so give it search and read work, not decisions.
 
 ## Set it up in Claude Code
 
@@ -110,6 +110,8 @@ Find facts and report them with file:line. Do not edit files and do not judge wh
 ```
 
 Claude can then give search work to scout, which runs on Haiku. Your main session stays on Fable. To force it, write "use scout to find ...".
+
+One caveat: Bash lets scout run any command, so "do not edit files" is a request, not a lock. If you want it truly read-only, remove Bash from `tools`.
 
 ### Try it for one week
 
