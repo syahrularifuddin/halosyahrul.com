@@ -49,16 +49,23 @@
   {/snippet}
   {#snippet strip()}
     {#if data.companies.length}
-      <ul class="logos" role="list">
-        {#each data.companies as company (company.id)}
-          <li>
-            <a href={company.url} target="_blank" rel="noopener noreferrer">
-              <img src={company.logo} alt="" width="24" height="24" loading="lazy" decoding="async" />
-              {company.name}
-            </a>
-          </li>
-        {/each}
-      </ul>
+      <!-- running strip: the list is drawn twice and slides by one copy's width; the copy is hidden from assistive tech and the tab order -->
+      <div class="marquee">
+        <div class="track">
+          {#each [false, true] as copy (copy)}
+            <ul class="logos" role="list" aria-hidden={copy || undefined}>
+              {#each data.companies as company (company.id)}
+                <li>
+                  <a href={company.url} target="_blank" rel="noopener noreferrer" tabindex={copy ? -1 : undefined}>
+                    <img src={company.logo} alt="" width="28" height="28" loading="lazy" decoding="async" />
+                    {company.name}
+                  </a>
+                </li>
+              {/each}
+            </ul>
+          {/each}
+        </div>
+      </div>
     {/if}
   {/snippet}
 </Hero>
@@ -148,33 +155,55 @@
     font-family: var(--font-mono);
   }
 
+  .marquee {
+    overflow: hidden;
+    /* soft fade at both ends */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+  }
+
+  .marquee:hover .track,
+  .marquee:focus-within .track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
   .logos {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px 28px;
+    flex: none;
+    gap: 40px;
     margin: 0;
-    padding: 0;
+    padding: 4px 20px;
   }
 
   .logos a {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     white-space: nowrap;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 22px;
+    font-weight: 500;
     color: var(--text-2);
     transition: color var(--ease-out);
   }
 
   .logos img {
     width: auto;
-    height: 24px;
-    max-width: 80px;
+    height: 28px;
+    max-width: 96px;
     object-fit: contain;
-    filter: grayscale(1);
-    opacity: 0.8;
-    transition: filter var(--ease-out), opacity var(--ease-out);
   }
 
   .logos a:hover,
@@ -182,10 +211,21 @@
     color: var(--text);
   }
 
-  .logos a:hover img,
-  .logos a:focus-visible img {
-    filter: none;
-    opacity: 1;
+  /* no motion: one row that scrolls by hand, without the duplicate */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .track {
+      animation: none;
+    }
+
+    .logos[aria-hidden='true'] {
+      display: none;
+    }
   }
 
   .search {
@@ -232,13 +272,9 @@
   }
 
   @media (max-width: 903.9px) {
-    .logos {
-      flex-wrap: nowrap;
-      /* the strip column sizes to its content on phones; cap it so the row scrolls instead */
+    .marquee {
+      /* the strip column sizes to its content on phones; cap it at the screen */
       max-width: calc(100vw - 2 * var(--gutter));
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scrollbar-width: thin;
     }
   }
 
