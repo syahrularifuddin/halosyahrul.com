@@ -1,11 +1,11 @@
 ---
-title: 'Opus Max Is Not the Best Choice for Daily Coding'
+title: 'Opus Max Is Not the Best Claude Model for Daily Coding'
 slug: {
   en: 'claude-models-for-coding',
   id: 'model-claude-untuk-coding'
 }
 date: 2026-12-17
-description: 'Fable 5.2 on medium effort is almost as good as Opus 5.5 xhigh at coding, 2.3x faster and cheaper per passed task. A cheat sheet and a Claude Code setup, based on tests from Artificial Analysis.'
+description: 'Fable 5.2 on medium effort nearly matches Opus 5.5 xhigh at coding, runs 2.3x faster and costs less. A cheat sheet plus a Claude Code setup.'
 keywords: 'claude, claude code, fable 5.2, opus 5.5, sonnet 5.5, haiku 5.5, effort level, terminal-bench, artificial analysis'
 tags: ['ai', 'coding']
 ---
