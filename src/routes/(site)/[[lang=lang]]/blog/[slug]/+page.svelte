@@ -12,8 +12,8 @@
   import PageHead from '#lib/components/PageHead.svelte';
   import Seo from '#lib/components/Seo.svelte';
   import SmallTile from '#lib/components/SmallTile.svelte';
-  import { type Lang, localizePath, pickLocale } from '#lib/i18n.ts';
-  import { PRODUCTION_URL } from '#lib/site.ts';
+  import { HTML_LANG, type Lang, localizePath, pickLocale } from '#lib/i18n.ts';
+  import { AUTHOR_NAME, PRODUCTION_URL } from '#lib/site.ts';
 
   let { data } = $props();
 
@@ -23,7 +23,29 @@
   const alternates = $derived(
     Object.fromEntries(Object.entries(data.slugs).map(([l, slug]) => [l, localizePath(`/blog/${slug}`, l as Lang)]))
   );
+  const ogImage = $derived(`${PRODUCTION_URL}/${data.lang}/blog/${meta.slugOriginal}/og.png`);
+  const url = $derived(PRODUCTION_URL + localizePath(`/blog/${meta.slugOriginal}`, data.lang));
+  // schema.org BlogPosting for rich results; `<` escaped so the JSON cannot close the script tag
+  const jsonLd = $derived(
+    JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: meta.title,
+      description: meta.description,
+      datePublished: meta.date,
+      inLanguage: HTML_LANG[data.lang],
+      url,
+      mainEntityOfPage: url,
+      image: ogImage,
+      keywords: meta.tags.join(', '),
+      author: { '@type': 'Person', name: AUTHOR_NAME, url: PRODUCTION_URL }
+    }).replace(/</g, '\\u003c')
+  );
 </script>
+
+<svelte:head>
+  {@html `<script type="application/ld+json">${jsonLd}</script>`}
+</svelte:head>
 
 <Seo
   title={meta.title}
@@ -31,7 +53,7 @@
   lang={data.lang}
   path="/blog/{meta.slugOriginal}"
   {alternates}
-  image="{PRODUCTION_URL}/{data.lang}/blog/{meta.slugOriginal}/og.png"
+  image={ogImage}
   date={meta.date}
   tags={meta.tags}
   keywords={meta.keywords}
