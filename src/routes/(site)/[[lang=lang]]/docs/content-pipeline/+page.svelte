@@ -78,8 +78,8 @@
       id: 'Judul, deskripsi, slug dan tanggal semua post, yang terbaru duluan. Kotak search dan command palette nge-fetch ini sekali, waktu pertama dibuka.'
     },
     feedSitemap: {
-      en: 'Home, about, now, portfolio, the blog pages and every post, with and without the language prefix. The docs pages are left out on purpose.',
-      id: 'Home, about, now, portfolio, page blog dan semua post, dengan dan tanpa prefix bahasa. Page docs sengaja nggak dimasukin.'
+      en: 'Home, about, now, portfolio, the blog pages and every post, once per language at its canonical URL, with the content date as lastmod. The docs pages are left out on purpose.',
+      id: 'Home, about, now, portfolio, page blog dan semua post, sekali per bahasa di URL canonical-nya, dengan tanggal konten sebagai lastmod. Page docs sengaja nggak dimasukin.'
     },
     workflowsTitle: { en: 'GitHub workflows', id: 'Workflow GitHub' },
     workflowsDesc: {
