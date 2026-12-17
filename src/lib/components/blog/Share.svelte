@@ -19,9 +19,11 @@
     description: string;
     tags?: string[];
     lang: Lang;
+    /** one small row of icons with a hidden heading, for the post's meta row */
+    compact?: boolean;
   }
 
-  let { path, title, description, tags = [], lang }: Props = $props();
+  let { path, title, description, tags = [], lang, compact = false }: Props = $props();
 
   const LOGO: Record<ShareTarget['id'], string> = { facebook, linkedin, twitter, tumblr, whatsapp, telegram };
 
@@ -53,11 +55,11 @@
   }
 </script>
 
-<section class="share" aria-labelledby="share-title">
-  <h2 class="t-h3" id="share-title">{t.share}</h2>
+<section class="share" class:compact aria-labelledby="share-title">
+  <h2 class={compact ? 'sr-only' : 't-h3'} id="share-title">{t.share}</h2>
   <div class="buttons">
     <button type="button" class="btn-icon" class:done={copied} aria-label={copied ? t.copied : t.copy} onclick={copy}>
-      <Icon name={copied ? 'check' : 'copy'} size={20} />
+      <Icon name={copied ? 'check' : 'copy'} size={compact ? 16 : 20} />
     </button>
     {#each links as link (link.id)}
       <a class="btn-icon" href={link.href} target="_blank" rel="noopener noreferrer external" aria-label={link.label} onclick={(event) => popup(event, link)}>
@@ -66,7 +68,7 @@
     {/each}
     {#if slug}
       <button type="button" class="btn-icon" aria-label={t.shareImage} title={t.shareImage} aria-haspopup="dialog" onclick={() => (imageOpen = true)}>
-        <Icon name="image" size={20} />
+        <Icon name="image" size={compact ? 16 : 20} />
       </button>
     {/if}
   </div>
@@ -118,6 +120,32 @@
 
   .logo {
     display: contents;
+  }
+
+  .compact {
+    padding-top: 0;
+  }
+
+  .compact .buttons {
+    gap: 4px;
+  }
+
+  .compact .btn-icon {
+    width: 32px;
+    height: 32px;
+    border-color: transparent;
+    color: var(--text-2);
+  }
+
+  .compact .btn-icon:hover,
+  .compact .btn-icon.done {
+    border-color: transparent;
+    background: var(--surface-2);
+  }
+
+  .compact .logo :global(svg) {
+    width: 16px;
+    height: 16px;
   }
 
   .logo :global(svg) {

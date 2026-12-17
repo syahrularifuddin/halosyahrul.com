@@ -16,7 +16,8 @@ describe('markdown', () => {
     expect(html).toContain('class="hash-anchor"');
     expect(html).toMatch(/<a href="https:\/\/x.dev" target="_blank" rel="noopener noreferrer" class="external">/);
     expect(html).toContain('<a href="/blog">int</a>');
-    expect(html).toContain('<table>');
+    expect(html).toContain('<div class="table-wrap"><table>');
+    expect(html.match(/table-wrap/g)).toHaveLength(1);
     expect(html).toContain('rehype-code-title');
     expect(html).toContain('class="code-block"');
     expect(html).toContain('katex');

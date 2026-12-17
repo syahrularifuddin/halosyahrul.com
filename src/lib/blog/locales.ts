@@ -15,7 +15,13 @@ export const BLOG_CONTENT = {
   previous: { en: 'Previous', id: 'Sebelumnya' },
   next: { en: 'Next', id: 'Selanjutnya' },
   // new: the "related posts" section did not exist before
-  related: { en: 'More posts', id: 'Tulisan lainnya' }
+  related: { en: 'More posts', id: 'Tulisan lainnya' },
+  // author card under the table of contents
+  authorHi: { en: "Hi, I'm Syahrul", id: 'Halo, saya Syahrul' },
+  authorBio: { en: 'I write about the things I build and learn along the way.', id: 'Saya menulis tentang hal-hal yang saya bangun dan pelajari.' },
+  aboutMe: { en: 'About me', id: 'Tentang saya' },
+  tagsLabel: { en: 'Tags', id: 'Tag' },
+  minRead: { en: 'min read', id: 'menit baca' }
 };
 
 export const SHARE = {

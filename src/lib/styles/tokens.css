@@ -30,6 +30,7 @@
   --surface: #fff;
   --surface-2: #f5f6f7;
   --surface-blue: #dbecff;
+  --surface-hero: #eaeffd;         /* post hero band, author card */
   --surface-dark: #1f2329;
   --surface-tile: rgba(255, 255, 255, 0.8);
   --surface-media: rgba(255, 255, 255, 0.9);
@@ -117,6 +118,7 @@
     --surface: #16181c;
     --surface-2: #1e2125;
     --surface-blue: #1e2633;
+    --surface-hero: #1a2131;
     --surface-dark: #0e1013;
     --surface-tile: rgba(30, 33, 37, 0.85);
     --surface-media: rgba(30, 33, 37, 0.9);
@@ -148,6 +150,7 @@
   --surface: #16181c;
   --surface-2: #1e2125;
   --surface-blue: #1e2633;
+  --surface-hero: #1a2131;
   --surface-dark: #0e1013;
   --surface-tile: rgba(30, 33, 37, 0.85);
   --surface-media: rgba(30, 33, 37, 0.9);
