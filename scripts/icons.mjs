@@ -8,7 +8,7 @@ const NAMES = [
   'arrow-up', 'arrow-up-right', 'external-link', 'calendar', 'copy', 'check', 'share-2', 'download',
   'image', 'rss', 'mail', 'star', 'hash', 'shield-check', 'zap', 'lock', 'eye-off', 'terminal',
   'maximize-2', 'zoom-in', 'zoom-out', 'rotate-cw', 'file-text', 'tag', 'link', 'list', 'layers',
-  'palette', 'type', 'component', 'workflow', 'sparkles', 'map-pin', 'globe', 'code'
+  'palette', 'type', 'component', 'workflow', 'sparkles', 'map-pin', 'globe', 'code', 'pause', 'play'
 ];
 
 const dir = 'node_modules/lucide-static/icons';

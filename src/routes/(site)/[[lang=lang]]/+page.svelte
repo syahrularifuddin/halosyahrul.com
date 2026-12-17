@@ -19,6 +19,7 @@
   const href = (path: string) => localizePath(path, lang);
 
   let query = $state('');
+  let logosPaused = $state(false);
   const shown = $derived(filterProjects(data.projects, query, lang));
 </script>
 
@@ -49,16 +50,28 @@
   {/snippet}
   {#snippet strip()}
     {#if data.companies.length}
-      <ul class="logos" role="list">
-        {#each data.companies as company (company.id)}
-          <li>
-            <a href={company.url} target="_blank" rel="noopener noreferrer">
-              <img src={company.logo} alt="" width="24" height="24" loading="lazy" decoding="async" />
-              {company.name}
-            </a>
-          </li>
-        {/each}
-      </ul>
+      <!-- running strip: the list is drawn twice and slides by one copy's width; the copy is hidden from assistive tech and the tab order -->
+      <div class="logo-strip">
+        <div class="marquee" class:paused={logosPaused}>
+          <div class="track">
+            {#each [false, true] as copy (copy)}
+              <ul class="logos" role="list" aria-hidden={copy || undefined}>
+                {#each data.companies as company (company.id)}
+                  <li>
+                    <a href={company.url} target="_blank" rel="noopener noreferrer" tabindex={copy ? -1 : undefined}>
+                      <img src={company.logo} alt="" width="28" height="28" loading="lazy" decoding="async" />
+                      {company.name}
+                    </a>
+                  </li>
+                {/each}
+              </ul>
+            {/each}
+          </div>
+        </div>
+        <button type="button" class="logo-toggle" aria-label={logosPaused ? t.playLogos : t.pauseLogos} onclick={() => (logosPaused = !logosPaused)}>
+          <Icon name={logosPaused ? 'play' : 'pause'} size={14} />
+        </button>
+      </div>
     {/if}
   {/snippet}
 </Hero>
@@ -148,33 +161,91 @@
     font-family: var(--font-mono);
   }
 
+  .logo-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .marquee {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    /* each copy is at least as wide as the strip (100cqw), so the -50% loop never shows a gap */
+    container-type: inline-size;
+    /* soft fade at both ends */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+  }
+
+  .marquee:hover .track,
+  .marquee.paused .track {
+    animation-play-state: paused;
+  }
+
+  /* keyboard focus: stop and line the first copy up, so the focused logo is in view */
+  .marquee:has(:focus-visible) .track {
+    animation: none;
+  }
+
+  .logo-toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    color: var(--text-2);
+    transition: color var(--ease-in), border-color var(--ease-in);
+  }
+
+  .logo-toggle:hover {
+    border-color: var(--primary-text);
+    color: var(--primary-text);
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
   .logos {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px 28px;
+    flex: none;
+    justify-content: space-around;
+    min-width: 100cqw;
+    gap: 40px;
     margin: 0;
-    padding: 0;
+    padding: 4px 20px;
   }
 
   .logos a {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     white-space: nowrap;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 22px;
+    font-weight: 500;
     color: var(--text-2);
     transition: color var(--ease-out);
   }
 
   .logos img {
     width: auto;
-    height: 24px;
-    max-width: 80px;
+    height: 28px;
+    max-width: 96px;
     object-fit: contain;
-    filter: grayscale(1);
-    opacity: 0.8;
-    transition: filter var(--ease-out), opacity var(--ease-out);
   }
 
   .logos a:hover,
@@ -182,10 +253,22 @@
     color: var(--text);
   }
 
-  .logos a:hover img,
-  .logos a:focus-visible img {
-    filter: none;
-    opacity: 1;
+  /* no motion: one row that scrolls by hand, without the duplicate */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .track {
+      animation: none;
+    }
+
+    .logos[aria-hidden='true'],
+    .logo-toggle {
+      display: none;
+    }
   }
 
   .search {
@@ -229,17 +312,6 @@
   .more a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-
-  @media (max-width: 903.9px) {
-    .logos {
-      flex-wrap: nowrap;
-      /* the strip column sizes to its content on phones; cap it so the row scrolls instead */
-      max-width: calc(100vw - 2 * var(--gutter));
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scrollbar-width: thin;
-    }
   }
 
   @media (max-width: 599.9px) {
