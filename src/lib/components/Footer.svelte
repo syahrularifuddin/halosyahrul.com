@@ -29,7 +29,7 @@
   <div class="container">
     <div class="top">
       <div class="intro">
-        <p class="sign-off">sampai jumpa lagi!</p>
+        {#if lang === 'id'}<p class="sign-off">sampai jumpa lagi!</p>{/if}
         <p class="name">{SITE_NAME}</p>
       </div>
 
@@ -101,8 +101,11 @@
     color: var(--on-dark-2);
   }
 
-  .name {
+  .sign-off + .name {
     margin-top: 8px;
+  }
+
+  .name {
     font-size: 32px;
     line-height: 40px;
     font-weight: 700;

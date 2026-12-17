@@ -94,7 +94,7 @@
     {:else}
       <p class="t-body empty" role="status">{t.noMatch.replace('{q}', query.trim())}</p>
     {/if}
-    <p class="more"><a href={href('/portfolio')}>{t.fullPortfolio}<Icon name="arrow-right" size={16} /></a></p>
+    <p class="more"><a class="btn btn-outline" href={href('/portfolio')}>{t.fullPortfolio}<Icon name="arrow-right" size={16} /></a></p>
   </Showcase>
 </div>
 
@@ -117,7 +117,7 @@
         </li>
       {/each}
     </ul>
-    <p class="more"><a href={href('/blog')}>{t.allPosts}<Icon name="arrow-right" size={16} /></a></p>
+    <p class="more"><a class="btn btn-outline" href={href('/blog')}>{t.allPosts}<Icon name="arrow-right" size={16} /></a></p>
   </section>
 {/if}
 
@@ -298,23 +298,19 @@
   }
 
   .more {
-    margin-top: 24px;
+    margin-top: 40px;
     text-align: center;
   }
 
-  .more a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 500;
-  }
-
-  .more a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  /* room between the last section and the dark contact band */
+  .latest {
+    padding-bottom: 96px;
   }
 
   @media (max-width: 599.9px) {
+    .latest {
+      padding-bottom: 64px;
+    }
     .status {
       flex-basis: 100%;
       text-align: center;
