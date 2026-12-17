@@ -53,4 +53,6 @@ export type IconName =
   | 'sparkles'
   | 'map-pin'
   | 'globe'
-  | 'code';
+  | 'code'
+  | 'pause'
+  | 'play';

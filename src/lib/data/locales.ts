@@ -15,6 +15,8 @@ export const HOME = {
   currentlyLabel: { en: 'Currently:', id: 'Sekarang:' },
   statusPlace: { en: 'Indonesia, WIB', id: 'Indonesia, WIB' },
   workedWith: { en: 'Worked with', id: 'Pernah bekerja dengan' },
+  pauseLogos: { en: 'Pause the logos', id: 'Jeda logo' },
+  playLogos: { en: 'Play the logos', id: 'Jalankan logo' },
   buildingTitle: { en: "Things I'm building", id: 'Yang sedang saya bangun' },
   buildingDesc: { en: 'Products and side quests, in roughly that order.', id: 'Produk dan proyek sampingan, kurang lebih berurutan begitu.' },
   searchLabel: { en: 'Search projects', id: 'Cari proyek' },
