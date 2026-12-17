@@ -5,6 +5,17 @@
 
   let scrolled = $state('');
   const active = $derived(scrolled || items[0]?.id);
+  // the h2 each item sits under; sub-headings show only for the section being read
+  const sectionOf = $derived.by(() => {
+    const map = new Map<string, string | undefined>();
+    let section: string | undefined;
+    for (const item of items) {
+      if (item.depth === 2) section = item.id;
+      map.set(item.id, section);
+    }
+    return map;
+  });
+  const openSection = $derived(active ? sectionOf.get(active) : undefined);
 
   // the heading being read: the last one whose top passed the sticky header (plus a little), else the first
   $effect(() => {
@@ -35,7 +46,7 @@
   <p class="t-caption title" id="toc-title">{title}</p>
   <ul role="list">
     {#each items as item (item.id)}
-      <li>
+      <li hidden={item.depth === 3 && sectionOf.get(item.id) !== undefined && sectionOf.get(item.id) !== openSection}>
         <a href="#{item.id}" class:deep={item.depth === 3} class:active={active === item.id} aria-current={active === item.id ? 'location' : undefined}>
           {item.text}
         </a>
@@ -46,38 +57,48 @@
 
 <style>
   .title {
-    margin-bottom: 12px;
+    margin: 0 0 8px;
+    padding-inline: 12px;
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--text-2);
   }
 
   ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     margin: 0;
-    border-left: 1px solid var(--divider);
   }
 
   a {
     display: block;
-    margin-left: -1px;
-    padding: 4px 0 4px 12px;
-    border-left: 2px solid transparent;
-    font-size: 14px;
-    line-height: 20px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 22px;
     color: var(--text-2);
-    transition: color var(--ease-in);
+    transition: color var(--ease-in), background-color var(--ease-in);
   }
 
   a:hover {
     color: var(--text);
+    background: var(--surface-2);
   }
 
   a.deep {
+    padding-block: 6px;
     padding-left: 24px;
-    font-size: 13px;
+    font-size: 14px;
+    line-height: 20px;
   }
 
   a.active {
-    border-left-color: var(--primary-accent);
-    color: var(--primary-text);
-    font-weight: 500;
+    background: var(--surface-2);
+    color: var(--text-strong);
+    font-weight: 600;
   }
 </style>

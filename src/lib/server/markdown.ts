@@ -39,7 +39,7 @@ const isWhitespace = (node: Element['children'][number]) => node.type === 'text'
  * and get the `external` class (the icon is drawn in CSS); internal page links
  * get the post's language prefix. A paragraph holding only an image becomes a
  * `figure.content-image` with a `[Image] {alt}` caption. Images: lazy and async.
- * Code blocks: wrapped so the copy button can sit on top.
+ * Code blocks: wrapped so the copy button can sit on top. Tables: wrapped to scroll sideways.
  */
 function rehypeSiteElements(options: { lang?: Lang } = {}) {
   const lang = options.lang ?? DEFAULT_LANG;
@@ -82,6 +82,10 @@ function rehypeSiteElements(options: { lang?: Lang } = {}) {
           properties: { className: ['code-block'] },
           children: [node]
         };
+      }
+      // tables scroll sideways inside a wrapper, so the table itself can stretch to the column width
+      if (node.tagName === 'table' && parent && typeof index === 'number' && !(parent.type === 'element' && (parent as Element).properties.className?.toString().includes('table-wrap'))) {
+        parent.children[index] = { type: 'element', tagName: 'div', properties: { className: ['table-wrap'] }, children: [node] };
       }
     });
   };
