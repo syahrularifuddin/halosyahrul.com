@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { IconName } from '#lib/icons.ts';
+  import { type IconName, ICONS_URL } from '#lib/icons.ts';
 
   interface Props {
     name: IconName;
@@ -25,7 +25,7 @@
   aria-hidden={label ? undefined : 'true'}
   focusable="false"
 >
-  <use href="/icons.svg#{name}" />
+  <use href="{ICONS_URL}#{name}" />
 </svg>
 
 <style>
