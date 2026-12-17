@@ -121,10 +121,12 @@
     }
     .strip {
       flex-direction: column;
+      align-items: stretch;
       gap: 16px;
       margin-top: 32px;
     }
     .strip-label {
+      text-align: center;
       font-size: 14px;
       line-height: 22px;
     }

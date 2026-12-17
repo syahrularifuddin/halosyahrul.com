@@ -190,7 +190,7 @@
   }
 
   /* keyboard focus: stop and line the first copy up, so the focused logo is in view */
-  .marquee:focus-within .track {
+  .marquee:has(:focus-visible) .track {
     animation: none;
   }
 
@@ -312,13 +312,6 @@
   .more a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-
-  @media (max-width: 903.9px) {
-    .logo-strip {
-      /* the strip column sizes to its content on phones; give it the screen width */
-      width: calc(100vw - 2 * var(--gutter));
-    }
   }
 
   @media (max-width: 599.9px) {
