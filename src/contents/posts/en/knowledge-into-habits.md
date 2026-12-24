@@ -5,48 +5,42 @@ slug: {
   id: 'pengetahuan-jadi-kebiasaan'
 }
 date: 2026-12-24
-description: 'A viral post says reading changes nothing until you act. The advice is good, the brain science is shaky. Here is what habit research supports.'
+description: 'A note to myself on why reading about a change rarely causes one, how long habits take, and a small way to start today.'
 keywords: 'habits, habit formation, learning, implementation intentions, 66 days, behavior change'
 tags: ['life']
 ---
 
-A set of slides called [How to turn knowledge into habits](https://x.com/charureadss/status/2125133551498838499), by charu, has been going around on X. When I looked it up it had about 13,000 likes and 11,000 bookmarks. That's a lot of people saving a post about how saving posts doesn't change you.
+You can read a good book, listen to the podcast about it, take careful notes, and live next week exactly like last week.
 
-The slides say it themselves. Near the end there's one that goes: you're nodding along, you're thinking "I should apply this", and you won't.
+This is a note to myself about that gap, and about what to do when I notice I'm in it. If you have a folder of saved articles you meant to act on, it's for you too.
 
-## What the slides say
+## Learning feels like progress
 
-You can read the book, listen to the podcast, take the notes, and live exactly as you did before. Learning feels like progress, and it's comfortable, so we go back for more of it.
+Understanding something new is satisfying. It's also comfortable, because nothing has been asked of you yet. You haven't been bad at it in front of anyone or had to give up an evening.
 
-Old behavior also has a head start. You've done it thousands of times and you know how it turns out, while the new one is still a theory. According to the slides, you change when you act, see what happens, and adjust, enough times that the new behavior stops being the strange one.
+So it's easy to go back for another article on the same subject. After the third one you know more about running than most people who run.
 
-So pick one thing you've learned about but never done, and do it today, once.
+Reading still counts for something. It tells you what to try. But at some point the next article stops adding anything you need, and I think that point comes earlier than it feels.
 
-I like that advice a lot. The explanation wrapped around it is weaker.
+## Old habits have a head start
 
-## Where the brain science gets shaky
+Whatever you do now, you've done thousands of times. You know how it goes and what you get out of it. When you're tired, that's what you fall back on.
 
-The slides split you into a thinking brain and a "survival brain" that don't really talk to each other. That sounds a lot like the old lizard brain story, which researchers have been trying to retire for years. One 2020 paper on it is titled [Your Brain Is Not an Onion With a Tiny Reptile Inside](https://doi.org/10.1177/0963721420917687).
+The new thing has no history. You think it will be worth it, but you haven't seen it work in your own life. The first few tries give you something to go on: it took 15 minutes, it was less awful than expected, 6 a.m. was a stupid time to pick. Then you can adjust and go again. No amount of reading will tell you that 6 a.m. is wrong for you.
 
-They also say that when you learn something, "your brain did nothing". If you can remember the slides tomorrow, your brain did something. It stored a memory, which is a long way from a habit but more than nothing.
-
-Then there's the gym example: one session is noise, ten is a weak signal, thirty and your brain updates. The slides give no source for those numbers, so I'd read them as an illustration.
-
-## How long it takes
+## It takes longer than a month
 
 In a study from University College London, 96 people each picked one new daily health behavior and tried to keep it up for 12 weeks. On average it took [66 days](https://bps.org.uk/research-digest/how-form-habit) for the behavior to become about as automatic as it was going to get. The range ran from 18 days to 254, and the high end is a projection, since the study stopped at 84 days.
 
-If you're on day 30 and it still takes effort, that's normal. I find that more useful than a magic number, because day 30 is about when I'd expect someone who believed the slides to decide they had failed.
+I want to remember this one around day 30, when it still takes effort and quitting starts to sound reasonable. Day 30 is supposed to feel like that.
 
 ## Decide when and where
 
-The slides tell you to act today but not how to make sure it happens. There's good research on that. Psychologists call it an implementation intention, and it's a plan with a trigger in it: "when X happens, I'll do Y".
+"I should read more" is a wish. "When I put my dinner plate in the sink, I'll read two pages" is a plan, because it says when to start.
 
-"I should read more" has no trigger. "When I put my dinner plate in the sink, I'll read two pages" does.
+Psychologists call this an implementation intention. A 2006 review of [94 tests](https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions) found that plans like this had a medium to large effect on whether people reached their goals. It costs one sentence, so there's not much reason to skip it.
 
-A 2006 review of [94 tests](https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions) found that plans like this had a medium to large effect on whether people reached their goals. It's one sentence of work, so it's cheap to try.
-
-## Do one now
+## What to do today
 
 1. Pick one thing you've known you should do for months. If you have five, pick the smallest.
 2. Shrink it until you could do it in ten minutes. "Get fit" becomes a walk around the block.
@@ -56,3 +50,5 @@ A 2006 review of [94 tests](https://cancercontrol.cancer.gov/brp/research/constr
 Tomorrow, do it again and change whatever was annoying about it. Wrong time, too long, shoes in the wrong room.
 
 If you can only do one of the four, do step 3. You can close this tab first.
+
+*Inspired by [charu's slides on knowledge and habits](https://x.com/charureadss/status/2125133551498838499).*
